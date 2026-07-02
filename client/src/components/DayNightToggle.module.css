@@ -1,0 +1,31 @@
+.toggle {
+  display: inline-flex;
+  background: var(--day-surface);
+  border: 1px solid var(--day-border);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 4px;
+  box-shadow: var(--shadow);
+}
+
+.btn {
+  border: none;
+  background: transparent;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--day-muted);
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  color: var(--day-text);
+}
+
+.btn.active {
+  background: var(--day-accent-soft);
+  color: var(--day-accent);
+  font-weight: 600;
+}

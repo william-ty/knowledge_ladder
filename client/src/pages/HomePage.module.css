@@ -1,0 +1,142 @@
+.page {
+  min-height: 100vh;
+  background: var(--day-bg);
+  color: var(--day-text);
+  transition: background 0.3s ease;
+}
+
+.page.nightEmphasis {
+  background: linear-gradient(180deg, var(--day-bg) 0%, #1a1f28 85%, var(--night-bg) 100%);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 24px 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 6px 0 0;
+  color: var(--day-muted);
+  font-size: 0.95rem;
+}
+
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.viewToggle {
+  display: inline-flex;
+  background: var(--day-surface);
+  border: 1px solid var(--day-border);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.viewBtn {
+  border: none;
+  background: transparent;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--day-muted);
+  transition: all 0.15s ease;
+}
+
+.viewBtn.viewActive {
+  background: var(--day-text);
+  color: var(--day-surface);
+  font-weight: 600;
+}
+
+.adminLink {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--day-muted);
+  text-decoration: none;
+  padding: 8px 14px;
+  border: 1px solid var(--day-border);
+  border-radius: 999px;
+  background: var(--day-surface);
+  transition: all 0.15s ease;
+}
+
+.adminLink:hover {
+  color: var(--day-accent);
+  border-color: var(--day-accent);
+}
+
+.main {
+  padding: 0 24px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.gridLayout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 20px;
+  align-items: start;
+}
+
+.skillsSection {
+  min-width: 0;
+}
+
+.conceptsSection {
+  position: sticky;
+  top: 16px;
+}
+
+.loading,
+.error {
+  text-align: center;
+  padding: 80px 24px;
+  color: var(--day-muted);
+}
+
+.error {
+  color: #c0392b;
+}
+
+@media (max-width: 960px) {
+  .gridLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .conceptsSection {
+    position: static;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 16px;
+  }
+
+  .main {
+    padding: 0 16px 32px;
+  }
+
+  .headerActions {
+    width: 100%;
+  }
+}

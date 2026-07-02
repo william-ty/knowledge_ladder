@@ -1,0 +1,52 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --day-bg: #f8f6f1;
+  --day-surface: #ffffff;
+  --day-text: #1a1a2e;
+  --day-muted: #5c5c7a;
+  --day-accent: #e07a3a;
+  --day-accent-soft: rgba(224, 122, 58, 0.12);
+  --day-border: #e8e4dc;
+
+  --night-bg: #0f1419;
+  --night-surface: #1a2332;
+  --night-text: #e8edf4;
+  --night-muted: #8b9cb3;
+  --night-accent: #5b9fd4;
+  --night-accent-soft: rgba(91, 159, 212, 0.15);
+  --night-border: #2a3544;
+
+  --radius: 10px;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100vh;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+}

@@ -1,0 +1,177 @@
+.page {
+  min-height: 100vh;
+  background: var(--day-bg);
+  padding: 24px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.title {
+  margin: 0 0 6px;
+  font-size: 1.5rem;
+}
+
+.backLink {
+  font-size: 0.85rem;
+  color: var(--day-muted);
+  text-decoration: none;
+}
+
+.backLink:hover {
+  color: var(--day-accent);
+}
+
+.logoutBtn {
+  padding: 8px 16px;
+  border: 1px solid var(--day-border);
+  background: var(--day-surface);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--day-muted);
+}
+
+.logoutBtn:hover {
+  border-color: #c0392b;
+  color: #c0392b;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--day-border);
+}
+
+.tab {
+  padding: 10px 20px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--day-muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.tabActive {
+  color: var(--day-accent);
+  border-bottom-color: var(--day-accent);
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.addBtn {
+  padding: 10px 18px;
+  border: none;
+  background: var(--day-accent);
+  color: white;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.search {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid var(--day-border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  background: var(--day-surface);
+  border: 1px solid var(--day-border);
+  border-radius: var(--radius);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.table th {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--day-muted);
+  border-bottom: 1px solid var(--day-border);
+  background: var(--day-bg);
+}
+
+.table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--day-border);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.editBtn,
+.deleteBtn {
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  border: 1px solid var(--day-border);
+  background: transparent;
+}
+
+.editBtn:hover {
+  border-color: var(--day-accent);
+  color: var(--day-accent);
+}
+
+.deleteBtn:hover {
+  border-color: #c0392b;
+  color: #c0392b;
+}
+
+.loading {
+  text-align: center;
+  padding: 80px;
+  color: var(--day-muted);
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--day-text);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: var(--shadow);
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

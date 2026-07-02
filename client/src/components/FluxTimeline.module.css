@@ -1,0 +1,110 @@
+.ladderRail {
+  flex-shrink: 0;
+  width: 168px;
+  padding: 8px 12px 8px 4px;
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-bottom: 4px;
+}
+
+.stepMarker {
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.stepNum {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--day-border);
+  color: var(--day-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.stepActive .stepNum,
+.step:hover .stepNum {
+  background: var(--day-accent);
+  color: white;
+  box-shadow: 0 2px 8px rgba(224, 122, 58, 0.35);
+}
+
+.stepContent {
+  padding-top: 6px;
+  min-width: 0;
+}
+
+.stepLabel {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--day-text);
+  line-height: 1.25;
+}
+
+.stepActive .stepLabel {
+  color: var(--day-accent);
+}
+
+.verticalConnector {
+  position: absolute;
+  left: 15px;
+  top: 34px;
+  bottom: -2px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--day-accent) 0%, var(--day-border) 100%);
+  opacity: 0.5;
+  border-radius: 1px;
+}
+
+@media (max-width: 720px) {
+  .ladderRail {
+    width: 100%;
+    padding: 0 0 16px;
+  }
+
+  .steps {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 8px;
+  }
+
+  .step {
+    flex-direction: column;
+    align-items: center;
+    min-width: 72px;
+    padding-bottom: 0;
+  }
+
+  .verticalConnector {
+    display: none;
+  }
+
+  .stepContent {
+    padding-top: 4px;
+    text-align: center;
+  }
+
+  .stepLabel {
+    font-size: 0.58rem;
+  }
+}
