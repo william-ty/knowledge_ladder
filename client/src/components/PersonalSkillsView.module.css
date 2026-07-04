@@ -1,0 +1,98 @@
+.wrap {
+  max-width: 720px;
+}
+
+.intro {
+  margin: 0 0 24px;
+  color: var(--day-muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card {
+  background: var(--day-surface);
+  border: 1px solid var(--day-border);
+  border-radius: 14px;
+  padding: 20px 22px;
+}
+
+.cardHeader {
+  margin-bottom: 14px;
+}
+
+.cardTitle {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.cardDesc {
+  margin: 0;
+  color: var(--day-muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.experiences {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.experience {
+  padding: 12px 14px;
+  background: var(--day-bg);
+  border: 1px solid var(--day-border);
+  border-radius: 10px;
+}
+
+.expHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.expTitle {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.expPeriod {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--day-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.expContext {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--day-text);
+  line-height: 1.45;
+  opacity: 0.88;
+}
+
+.empty {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--day-muted);
+  font-style: italic;
+}

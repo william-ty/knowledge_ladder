@@ -16,6 +16,9 @@
   --day-accent-soft: rgba(224, 122, 58, 0.12);
   --day-border: #e8e4dc;
 
+  --concept-accent: #3a7db8;
+  --concept-accent-soft: rgba(58, 125, 184, 0.12);
+
   --night-bg: #0f1419;
   --night-surface: #1a2332;
   --night-text: #e8edf4;

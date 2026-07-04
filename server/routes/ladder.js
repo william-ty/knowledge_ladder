@@ -1,5 +1,6 @@
 import { readLadder } from '../ladderStore.js';
-import { sendJson, sendError } from '../config.js';
+import { sendJson, sendError, parseUrl } from '../config.js';
+import { localizeLadder } from '../i18n.js';
 
 export async function handleLadder(req, res) {
   if (req.method !== 'GET') {
@@ -7,8 +8,10 @@ export async function handleLadder(req, res) {
     return;
   }
   try {
+    const { searchParams } = parseUrl(req.url || '/');
+    const lang = searchParams.get('lang') === 'en' ? 'en' : 'fr';
     const data = await readLadder();
-    sendJson(res, 200, data);
+    sendJson(res, 200, localizeLadder(data, lang));
   } catch (err) {
     sendError(res, 500, err.message);
   }

@@ -1,31 +1,112 @@
 .toggle {
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 13.75rem;
+  flex-shrink: 0;
   background: var(--day-surface);
   border: 1px solid var(--day-border);
   border-radius: 999px;
-  padding: 4px;
-  gap: 4px;
-  box-shadow: var(--shadow);
+  padding: 3px;
+  gap: 2px;
 }
 
 .btn {
   border: none;
   background: transparent;
-  padding: 8px 16px;
+  padding: 7px 10px;
   border-radius: 999px;
   cursor: pointer;
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: 0.82rem;
+  font-weight: 600;
   color: var(--day-muted);
-  transition: all 0.2s ease;
+  transition: background 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+  text-align: center;
+  min-width: 0;
 }
 
-.btn:hover {
+.btn:hover:not(.activeSkills):not(.activeConcepts) {
   color: var(--day-text);
 }
 
-.btn.active {
+.btn.activeSkills {
   background: var(--day-accent-soft);
   color: var(--day-accent);
+}
+
+.btn.activeConcepts {
+  background: var(--concept-accent-soft);
+  color: var(--concept-accent);
+}
+
+.langToggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 11.5rem;
+  flex-shrink: 0;
+  background: var(--day-surface);
+  border: 1px solid var(--day-border);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.langBtn {
+  border: none;
+  background: transparent;
+  padding: 7px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.78rem;
   font-weight: 600;
+  color: var(--day-muted);
+  transition: background 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+  text-align: center;
+  min-width: 0;
+}
+
+.langBtn:hover:not(.langActive) {
+  color: var(--day-text);
+}
+
+.langBtn.langActive {
+  background: var(--day-text);
+  color: var(--day-surface);
+}
+
+.profileToggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 15.5rem;
+  flex-shrink: 0;
+  background: var(--day-surface);
+  border: 1px solid var(--day-border);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.profileBtn {
+  border: none;
+  background: transparent;
+  padding: 7px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--day-muted);
+  transition: background 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+  text-align: center;
+  min-width: 0;
+}
+
+.profileBtn:hover:not(.profileActive) {
+  color: var(--day-text);
+}
+
+.profileBtn.profileActive {
+  background: var(--day-accent-soft);
+  color: var(--day-accent);
 }

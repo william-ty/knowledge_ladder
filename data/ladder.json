@@ -2,32 +2,32 @@
   "phases": [
     {
       "id": "need",
-      "label": "Identification du besoin",
+      "label": "Analyse (spécification & cadrage)",
       "order": 1
     },
     {
       "id": "design",
-      "label": "Conception",
+      "label": "Conception (architecture, modélisation & maquettes UX/UI)",
       "order": 2
     },
     {
       "id": "development",
-      "label": "Développement",
+      "label": "Réalisation (programmation)",
       "order": 3
     },
     {
-      "id": "quality",
-      "label": "Tests",
+      "id": "ai",
+      "label": "IA (intégration & workflows)",
       "order": 4
     },
     {
-      "id": "infra",
-      "label": "Infra / DevOps",
+      "id": "quality",
+      "label": "Validation (tests & qualité)",
       "order": 5
     },
     {
-      "id": "ai",
-      "label": "IA",
+      "id": "infra",
+      "label": "Livraison (infra & déploiement)",
       "order": 6
     }
   ],
@@ -114,49 +114,9 @@
       ]
     },
     {
-      "id": "figma-maquettes",
-      "title": "Figma & maquettes UX",
-      "description": "Concevoir parcours et interfaces (Interax, Kosmolab) puis intégrer avec cohérence responsive et design system.",
-      "docUrl": "https://www.figma.com/",
-      "phaseId": "design",
-      "layerId": "frontend",
-      "relatedConceptIds": []
-    },
-    {
-      "id": "openapi-swagger",
-      "title": "OpenAPI / Swagger",
-      "description": "Documenter et contracter des APIs REST — Mapadora, Kosmolab, tests Newman.",
-      "docUrl": "https://swagger.io/specification/",
-      "phaseId": "design",
-      "layerId": "backend",
-      "relatedConceptIds": [
-        "validation-schema"
-      ]
-    },
-    {
-      "id": "monorepo-architecture",
-      "title": "Monorepo (Turborepo)",
-      "description": "Structurer Yarn Workspaces + Turborepo pour apps web, mobile et packages partagés (Kosmolab).",
-      "docUrl": "https://turbo.build/repo/docs",
-      "phaseId": "design",
-      "layerId": "backend",
-      "relatedConceptIds": [
-        "monolithe-modulaire"
-      ]
-    },
-    {
-      "id": "design-system-tamagui",
-      "title": "Design system Tamagui",
-      "description": "Design system cross-platform web + mobile aligné Figma — composants shared-ui réutilisables.",
-      "docUrl": "https://tamagui.dev/",
-      "phaseId": "design",
-      "layerId": "mobile",
-      "relatedConceptIds": []
-    },
-    {
       "id": "nestjs",
       "title": "NestJS",
-      "description": "API modulaire en production — Kosmolab (13 modules métier, REST + Swagger).",
+      "description": "API modulaire en production — Kosmolab (13 modules métier, REST + OpenAPI/Swagger).",
       "docUrl": "https://docs.nestjs.com/",
       "phaseId": "development",
       "layerId": "backend",
@@ -165,7 +125,10 @@
         "event-bus",
         "ioc-di",
         "cross-cutting-concerns",
-        "event-emitter"
+        "pub-sub",
+        "auth",
+        "api-rest",
+        "temps-reel"
       ]
     },
     {
@@ -175,7 +138,9 @@
       "docUrl": "https://postgis.net/documentation/",
       "phaseId": "development",
       "layerId": "data",
-      "relatedConceptIds": []
+      "relatedConceptIds": [
+        "geolocalisation"
+      ]
     },
     {
       "id": "redis-cache",
@@ -194,7 +159,9 @@
       "phaseId": "development",
       "layerId": "backend",
       "relatedConceptIds": [
-        "event-bus"
+        "event-bus",
+        "pub-sub",
+        "temps-reel"
       ]
     },
     {
@@ -205,17 +172,9 @@
       "phaseId": "development",
       "layerId": "backend",
       "relatedConceptIds": [
-        "idempotence"
+        "idempotence",
+        "paiements-en-ligne"
       ]
-    },
-    {
-      "id": "newman-api-tests",
-      "title": "Tests API (Newman)",
-      "description": "Collections Postman/Newman automatisées — rigueur qualité sur APIs documentées Swagger.",
-      "docUrl": "https://learning.postman.com/docs/collections/using-newman-cli/command-line-integration-with-newman/",
-      "phaseId": "quality",
-      "layerId": "backend",
-      "relatedConceptIds": []
     },
     {
       "id": "i18n-i18next",
@@ -237,34 +196,27 @@
     },
     {
       "id": "pipeline-ia-qwote",
-      "title": "Pipeline IA multi-étapes",
-      "description": "Orchestration serveur Qwote — validation, extraction phases, estimation, retry, timeouts, suivi tokens.",
+      "title": "Pipeline IA Qwote",
+      "description": "Couche IA Qwote — pipeline multi-appels OpenAI pour estimer et générer automatiquement un devis IT structuré. Validation, extraction phases, retry, timeouts, suivi tokens.",
       "docUrl": "https://platform.openai.com/docs/guides/text-generation",
       "phaseId": "ai",
       "layerId": "ai-ml",
       "relatedConceptIds": [
-        "agent-conversationnel"
+        "agent-conversationnel",
+        "rag"
       ]
     },
     {
       "id": "agent-ia-conversationnel",
-      "title": "Agent conversationnel IA",
-      "description": "Assistant Qwote — prompts structurés, état de conversation persisté, affinage de devis.",
+      "title": "Agents conversationnels Qwote",
+      "description": "Agents pour collecter et affiner les spécifications d'un projet tech — analyse/résumé de documents, validation du contexte, état de conversation persisté, affinage de devis.",
       "docUrl": "https://platform.openai.com/docs/guides/agents",
       "phaseId": "ai",
       "layerId": "ai-ml",
       "relatedConceptIds": [
-        "agent-conversationnel"
+        "agent-conversationnel",
+        "rag"
       ]
-    },
-    {
-      "id": "supabase-baas",
-      "title": "Supabase (BaaS)",
-      "description": "Auth, PostgreSQL, Edge Functions Deno — stack Qwote de bout en bout.",
-      "docUrl": "https://supabase.com/docs",
-      "phaseId": "ai",
-      "layerId": "backend",
-      "relatedConceptIds": []
     },
     {
       "id": "docker",
@@ -352,8 +304,7 @@
       "phaseId": "development",
       "layerId": "backend",
       "relatedConceptIds": [
-        "validation-schema",
-        "zod-concept"
+        "validation-schema"
       ]
     },
     {
@@ -363,9 +314,7 @@
       "docUrl": "https://tanstack.com/query/latest",
       "phaseId": "development",
       "layerId": "frontend",
-      "relatedConceptIds": [
-        "tanstack-query-concept"
-      ]
+      "relatedConceptIds": []
     },
     {
       "id": "redux",
@@ -374,9 +323,7 @@
       "docUrl": "https://redux.js.org/",
       "phaseId": "development",
       "layerId": "mobile",
-      "relatedConceptIds": [
-        "redux-concept"
-      ]
+      "relatedConceptIds": []
     },
     {
       "id": "zustand",
@@ -385,20 +332,7 @@
       "docUrl": "https://zustand.docs.pmnd.rs/",
       "phaseId": "development",
       "layerId": "mobile",
-      "relatedConceptIds": [
-        "zustand-concept"
-      ]
-    },
-    {
-      "id": "react-hooks-state",
-      "title": "React Hooks & Context",
-      "description": "useState, useEffect, useContext, Providers — composition d'état local et partagé.",
-      "docUrl": "https://react.dev/reference/react/createContext",
-      "phaseId": "development",
-      "layerId": "frontend",
-      "relatedConceptIds": [
-        "react-provider"
-      ]
+      "relatedConceptIds": []
     },
     {
       "id": "vitest",
@@ -407,7 +341,9 @@
       "docUrl": "https://vitest.dev/",
       "phaseId": "quality",
       "layerId": "frontend",
-      "relatedConceptIds": []
+      "relatedConceptIds": [
+        "unit-testing"
+      ]
     },
     {
       "id": "playwright",
@@ -419,30 +355,12 @@
       "relatedConceptIds": []
     },
     {
-      "id": "unit-tests-dotnet",
-      "title": "Tests unitaires .NET",
-      "description": "xUnit/NUnit, mocks — modules métier CEGI, pattern AAA du lexicon.",
-      "docUrl": "https://learn.microsoft.com/en-us/dotnet/core/testing/",
-      "phaseId": "quality",
-      "layerId": "backend",
-      "relatedConceptIds": []
-    },
-    {
       "id": "sonarqube",
       "title": "SonarQube",
       "description": "Analyse qualité code, dette technique et security hotspots en CI.",
       "docUrl": "https://docs.sonarqube.org/",
       "phaseId": "quality",
       "layerId": "infra",
-      "relatedConceptIds": []
-    },
-    {
-      "id": "mongodb",
-      "title": "MongoDB",
-      "description": "NoSQL document — projets flexibles, modélisation orientée documents.",
-      "docUrl": "https://www.mongodb.com/docs/",
-      "phaseId": "development",
-      "layerId": "data",
       "relatedConceptIds": []
     },
     {
@@ -461,37 +379,26 @@
       "docUrl": "https://learn.microsoft.com/en-us/sql/sql-server/",
       "phaseId": "development",
       "layerId": "data",
-      "relatedConceptIds": [
-        "dbcontext",
-        "ef-mapping"
-      ]
-    },
-    {
-      "id": "firebase",
-      "title": "Firebase",
-      "description": "Auth, realtime DB, push — MVPs mobiles rapides (App 323, prototypes).",
-      "docUrl": "https://firebase.google.com/docs",
-      "phaseId": "development",
-      "layerId": "mobile",
       "relatedConceptIds": []
     },
     {
       "id": "openai-api",
       "title": "OpenAI API",
-      "description": "LLM cloud — génération Qwote, agents, évaluation et gestion tokens.",
+      "description": "API OpenAI — génération, agents, évaluation. Pipeline Qwote, prototypage et intégration prod.",
       "docUrl": "https://platform.openai.com/docs",
       "phaseId": "ai",
       "layerId": "ai-ml",
       "relatedConceptIds": [
-        "agent-conversationnel"
+        "agent-conversationnel",
+        "rag"
       ]
     },
     {
       "id": "specs-techniques",
-      "title": "Spécifications techniques",
-      "description": "Documenter contraintes, stack et architecture cible avant développement.",
+      "title": "Spécifications techniques backend",
+      "description": "Rédiger specs API, contraintes techniques et décisions d'architecture avant développement.",
       "docUrl": "https://www.arpejio.com/",
-      "phaseId": "need",
+      "phaseId": "design",
       "layerId": "backend",
       "relatedConceptIds": []
     },
@@ -505,33 +412,13 @@
       "relatedConceptIds": []
     },
     {
-      "id": "threat-modeling",
-      "title": "Threat Modeling",
-      "description": "Identifier menaces et surfaces d'attaque dès la conception produit.",
-      "docUrl": "https://owasp.org/www-community/Threat_Modeling",
-      "phaseId": "design",
-      "layerId": "product",
-      "relatedConceptIds": []
-    },
-    {
       "id": "data-modeling",
       "title": "Modélisation données",
-      "description": "Concevoir schémas relationnels ou document — normalisation, index, contraintes.",
+      "description": "Concevoir schémas relationnels — normalisation, index, contraintes, modèle métier.",
       "docUrl": "https://www.postgresql.org/docs/current/ddl.html",
       "phaseId": "design",
       "layerId": "data",
       "relatedConceptIds": []
-    },
-    {
-      "id": "ci-quality-gates",
-      "title": "Quality gates CI",
-      "description": "Bloquer merge si lint, tests ou build échouent — filet avant prod.",
-      "docUrl": "https://docs.github.com/en/actions/automating-builds-and-tests",
-      "phaseId": "infra",
-      "layerId": "backend",
-      "relatedConceptIds": [
-        "idempotence"
-      ]
     },
     {
       "id": "azure-devops",
@@ -562,12 +449,14 @@
     },
     {
       "id": "vanilla-js-css",
-      "title": "Vanilla JS & CSS",
-      "description": "Fondations sans framework — compréhension DOM, events, layout natif.",
+      "title": "Vanilla JavaScript",
+      "description": "JavaScript natif — DOM, events, modules ES, sans framework.",
       "docUrl": "https://developer.mozilla.org/fr/docs/Web/JavaScript",
       "phaseId": "development",
       "layerId": "frontend",
-      "relatedConceptIds": []
+      "relatedConceptIds": [
+        "pub-sub"
+      ]
     },
     {
       "id": "bluetooth-mobile",
@@ -679,9 +568,7 @@
       "docUrl": "https://api.jquery.com/",
       "phaseId": "development",
       "layerId": "frontend",
-      "relatedConceptIds": [
-        "ajax-concept"
-      ]
+      "relatedConceptIds": []
     },
     {
       "id": "sass",
@@ -717,9 +604,7 @@
       "docUrl": "https://developer.mozilla.org/fr/docs/Web/Guide/AJAX",
       "phaseId": "development",
       "layerId": "frontend",
-      "relatedConceptIds": [
-        "ajax-concept"
-      ]
+      "relatedConceptIds": []
     },
     {
       "id": "api-platform",
@@ -737,7 +622,9 @@
       "docUrl": "https://docs.mapbox.com/",
       "phaseId": "development",
       "layerId": "frontend",
-      "relatedConceptIds": []
+      "relatedConceptIds": [
+        "geolocalisation"
+      ]
     },
     {
       "id": "drupal",
@@ -746,16 +633,9 @@
       "docUrl": "https://www.drupal.org/docs",
       "phaseId": "development",
       "layerId": "frontend",
-      "relatedConceptIds": []
-    },
-    {
-      "id": "mysql",
-      "title": "MySQL",
-      "description": "BDD relationnelle LAMP — Diatem, WordPress, projets PHP historiques.",
-      "docUrl": "https://dev.mysql.com/doc/",
-      "phaseId": "development",
-      "layerId": "data",
-      "relatedConceptIds": []
+      "relatedConceptIds": [
+        "cms"
+      ]
     },
     {
       "id": "mariadb",
@@ -796,11 +676,13 @@
     {
       "id": "postman",
       "title": "Postman",
-      "description": "Explorer, tester et documenter des APIs — collections partageables.",
+      "description": "Client GUI — explorer, debugger et composer des requêtes API manuellement.",
       "docUrl": "https://learning.postman.com/docs/getting-started/introduction/",
       "phaseId": "quality",
       "layerId": "tools",
-      "relatedConceptIds": []
+      "relatedConceptIds": [
+        "api-testing"
+      ]
     },
     {
       "id": "integration-continue",
@@ -838,15 +720,6 @@
       "docUrl": "https://httpd.apache.org/docs/",
       "phaseId": "infra",
       "layerId": "infra",
-      "relatedConceptIds": []
-    },
-    {
-      "id": "vertex-ai",
-      "title": "Google Vertex AI",
-      "description": "Plateforme ML/LLM cloud Google (connu, à explorer).",
-      "docUrl": "https://cloud.google.com/vertex-ai/docs",
-      "phaseId": "ai",
-      "layerId": "ai-ml",
       "relatedConceptIds": []
     },
     {
@@ -910,7 +783,9 @@
       "docUrl": "https://learn.microsoft.com/en-us/dotnet/csharp/",
       "phaseId": "development",
       "layerId": "backend",
-      "relatedConceptIds": []
+      "relatedConceptIds": [
+        "desktop-development"
+      ]
     },
     {
       "id": "nginx",
@@ -959,7 +834,7 @@
       "layerId": "backend",
       "relatedConceptIds": [
         "backpressure",
-        "event-emitter"
+        "pub-sub"
       ]
     },
     {
@@ -971,7 +846,7 @@
       "layerId": "backend",
       "relatedConceptIds": [
         "backpressure",
-        "event-emitter"
+        "pub-sub"
       ]
     },
     {
@@ -982,6 +857,8 @@
       "phaseId": "development",
       "layerId": "frontend",
       "relatedConceptIds": [
+        "react-hooks",
+        "react-context",
         "react-provider",
         "event-bus"
       ]
@@ -1002,9 +879,7 @@
       "docUrl": "https://reactnative.dev/docs/getting-started",
       "phaseId": "development",
       "layerId": "mobile",
-      "relatedConceptIds": [
-        "webrtc"
-      ]
+      "relatedConceptIds": []
     },
     {
       "id": "expo",
@@ -1023,13 +898,15 @@
       "phaseId": "development",
       "layerId": "backend",
       "relatedConceptIds": [
-        "lazy-dependency"
+        "lazy-loading",
+        "repository-pattern",
+        "api-rest"
       ]
     },
     {
       "id": "tailwind",
       "title": "Tailwind CSS",
-      "description": "Utility-first CSS — design rapide, tokens, responsive (Qwote, Vite/React).",
+      "description": "Framework CSS utility-first — tokens, responsive, intégration Vite/React (Qwote, Kosmolab).",
       "docUrl": "https://tailwindcss.com/docs",
       "phaseId": "development",
       "layerId": "frontend",
@@ -1063,26 +940,6 @@
       "relatedConceptIds": []
     },
     {
-      "id": "dotnet",
-      "title": ".NET",
-      "description": "Stack C# enterprise — ASP.NET, ViewModels, modules santé CEGI.",
-      "docUrl": "https://learn.microsoft.com/en-us/dotnet/",
-      "phaseId": "development",
-      "layerId": "backend",
-      "relatedConceptIds": [
-        "ioc-di",
-        "repository-pattern",
-        "unit-of-work",
-        "ef-mapping",
-        "dbcontext",
-        "configure-await",
-        "cancellation-token",
-        "schema-chemin-donnees",
-        "cross-cutting-concerns",
-        "action-filters"
-      ]
-    },
-    {
       "id": "azure",
       "title": "Azure",
       "description": "Cloud Microsoft — DevOps, hébergement, CI/CD projet CEGI.",
@@ -1098,7 +955,9 @@
       "docUrl": "https://developer.wordpress.org/",
       "phaseId": "development",
       "layerId": "frontend",
-      "relatedConceptIds": []
+      "relatedConceptIds": [
+        "cms"
+      ]
     },
     {
       "id": "strapi",
@@ -1107,7 +966,10 @@
       "docUrl": "https://docs.strapi.io/",
       "phaseId": "development",
       "layerId": "backend",
-      "relatedConceptIds": []
+      "relatedConceptIds": [
+        "headless-cms",
+        "cms"
+      ]
     },
     {
       "id": "payload",
@@ -1116,7 +978,601 @@
       "docUrl": "https://payloadcms.com/docs",
       "phaseId": "development",
       "layerId": "backend",
+      "relatedConceptIds": [
+        "headless-cms",
+        "cms"
+      ]
+    },
+    {
+      "id": "figma",
+      "title": "Figma",
+      "description": "UI design collaboratif — maquettes haute fidélité, composants, handoff dev (Interax, Kosmolab).",
+      "docUrl": "https://www.figma.com/",
+      "phaseId": "design",
+      "layerId": "frontend",
+      "relatedConceptIds": [
+        "design-system"
+      ]
+    },
+    {
+      "id": "maquettage-ux",
+      "title": "Maquettage UX",
+      "description": "Wireframes, parcours utilisateur et itérations basse fidélité avant intégration.",
+      "docUrl": "https://www.nngroup.com/articles/wireframes/",
+      "phaseId": "design",
+      "layerId": "frontend",
+      "relatedConceptIds": [
+        "design-system"
+      ]
+    },
+    {
+      "id": "illustrator",
+      "title": "Adobe Illustrator",
+      "description": "Assets vectoriels, iconographie et visuels exportables pour le web.",
+      "docUrl": "https://helpx.adobe.com/illustrator/user-guide.html",
+      "phaseId": "design",
+      "layerId": "frontend",
       "relatedConceptIds": []
+    },
+    {
+      "id": "openapi",
+      "title": "OpenAPI",
+      "description": "Spécification de contrat API — schéma, endpoints, types partagés front/back.",
+      "docUrl": "https://spec.openapis.org/oas/latest.html",
+      "phaseId": "design",
+      "layerId": "backend",
+      "relatedConceptIds": [
+        "validation-schema",
+        "api-testing"
+      ]
+    },
+    {
+      "id": "swagger",
+      "title": "Swagger",
+      "description": "Outils autour d'OpenAPI — Swagger UI, codegen, documentation interactive (NestJS, Mapadora).",
+      "docUrl": "https://swagger.io/tools/swagger-ui/",
+      "phaseId": "development",
+      "layerId": "backend",
+      "relatedConceptIds": [
+        "api-testing"
+      ]
+    },
+    {
+      "id": "turborepo",
+      "title": "Turborepo",
+      "description": "Build orchestrator monorepo — cache distant, pipelines par package (Kosmolab).",
+      "docUrl": "https://turbo.build/repo/docs",
+      "phaseId": "development",
+      "layerId": "tools",
+      "relatedConceptIds": [
+        "monorepo"
+      ]
+    },
+    {
+      "id": "nx",
+      "title": "Nx",
+      "description": "Monorepo toolkit — graph de dépendances, générateurs, cache intelligent.",
+      "docUrl": "https://nx.dev/getting-started/intro",
+      "phaseId": "development",
+      "layerId": "tools",
+      "relatedConceptIds": [
+        "monorepo"
+      ]
+    },
+    {
+      "id": "npm",
+      "title": "npm",
+      "description": "Registry et CLI Node — scripts, semver, publication de packages.",
+      "docUrl": "https://docs.npmjs.com/",
+      "phaseId": "development",
+      "layerId": "tools",
+      "relatedConceptIds": [
+        "monorepo"
+      ]
+    },
+    {
+      "id": "yarn",
+      "title": "Yarn",
+      "description": "Gestionnaire de paquets — workspaces monorepo, résolution déterministe.",
+      "docUrl": "https://yarnpkg.com/getting-started",
+      "phaseId": "development",
+      "layerId": "tools",
+      "relatedConceptIds": [
+        "monorepo"
+      ]
+    },
+    {
+      "id": "pnpm",
+      "title": "pnpm",
+      "description": "Gestionnaire de paquets — store content-addressable, workspaces, perf disque.",
+      "docUrl": "https://pnpm.io/",
+      "phaseId": "development",
+      "layerId": "tools",
+      "relatedConceptIds": [
+        "monorepo"
+      ]
+    },
+    {
+      "id": "tamagui",
+      "title": "Tamagui",
+      "description": "UI cross-platform React Native + web — composants optimisés, tokens partagés.",
+      "docUrl": "https://tamagui.dev/",
+      "phaseId": "development",
+      "layerId": "mobile",
+      "relatedConceptIds": [
+        "design-system"
+      ]
+    },
+    {
+      "id": "emotion",
+      "title": "Emotion",
+      "description": "CSS-in-JS — styled, css prop, theming dynamique React.",
+      "docUrl": "https://emotion.sh/docs/introduction",
+      "phaseId": "development",
+      "layerId": "frontend",
+      "relatedConceptIds": [
+        "design-system"
+      ]
+    },
+    {
+      "id": "styled-components",
+      "title": "Styled Components",
+      "description": "CSS-in-JS par composants — props dynamiques, theming, scoped styles.",
+      "docUrl": "https://styled-components.com/docs",
+      "phaseId": "development",
+      "layerId": "frontend",
+      "relatedConceptIds": [
+        "design-system"
+      ]
+    },
+    {
+      "id": "dotnet-core",
+      "title": ".NET Core",
+      "description": "Stack moderne cross-platform — ASP.NET Core, async/await, DI, APIs REST.",
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/core/introduction",
+      "phaseId": "development",
+      "layerId": "backend",
+      "relatedConceptIds": [
+        "ioc-di",
+        "repository-pattern",
+        "unit-of-work",
+        "configure-await",
+        "cancellation-token",
+        "cross-cutting-concerns",
+        "separation-of-concerns"
+      ]
+    },
+    {
+      "id": "dotnet-framework",
+      "title": ".NET Framework",
+      "description": "Stack legacy Windows — ASP.NET MVC, Razor, jQuery, CEGI Santé.",
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/framework/",
+      "phaseId": "development",
+      "layerId": "backend",
+      "relatedConceptIds": [
+        "schema-chemin-donnees",
+        "action-filters",
+        "ioc-di",
+        "separation-of-concerns"
+      ]
+    },
+    {
+      "id": "entity-framework",
+      "title": "Entity Framework",
+      "description": "ORM .NET — DbContext, migrations, Fluent API, LINQ, code-first.",
+      "docUrl": "https://learn.microsoft.com/en-us/ef/core/",
+      "phaseId": "development",
+      "layerId": "data",
+      "relatedConceptIds": [
+        "concurrency-column",
+        "unit-of-work",
+        "repository-pattern",
+        "lazy-loading"
+      ]
+    },
+    {
+      "id": "newman",
+      "title": "Newman",
+      "description": "Runner CLI Postman — exécuter collections en CI, rapports automatisés.",
+      "docUrl": "https://learning.postman.com/docs/collections/using-newman-cli/command-line-integration-with-newman/",
+      "phaseId": "quality",
+      "layerId": "tools",
+      "relatedConceptIds": [
+        "api-testing"
+      ]
+    },
+    {
+      "id": "supabase",
+      "title": "Supabase",
+      "description": "PostgreSQL managé — auth, RLS, stockage, Edge Functions. BDD et backend Qwote.",
+      "docUrl": "https://supabase.com/docs",
+      "phaseId": "development",
+      "layerId": "data",
+      "relatedConceptIds": [
+        "auth",
+        "validation-schema"
+      ]
+    },
+    {
+      "id": "grafana",
+      "title": "Grafana",
+      "description": "Dashboards et monitoring — métriques, alertes, visualisation infra et apps.",
+      "docUrl": "https://grafana.com/docs/grafana/latest/",
+      "phaseId": "infra",
+      "layerId": "infra",
+      "relatedConceptIds": []
+    },
+    {
+      "id": "ollama",
+      "title": "Ollama",
+      "description": "Inférence locale de LLM — déploiement et intégration de modèles quantifiés (Qwen, Gemma) sur GPU RTX 3090 24 Go.",
+      "docUrl": "https://ollama.com/",
+      "phaseId": "ai",
+      "layerId": "ai-ml",
+      "relatedConceptIds": [
+        "rag",
+        "mcp"
+      ]
+    },
+    {
+      "id": "pytorch",
+      "title": "PyTorch",
+      "description": "Framework deep learning — entraînement, inférence et expérimentation modèles sur GPU local.",
+      "docUrl": "https://pytorch.org/docs/stable/index.html",
+      "phaseId": "ai",
+      "layerId": "ai-ml",
+      "relatedConceptIds": []
+    },
+    {
+      "id": "huggingface",
+      "title": "Hugging Face",
+      "description": "Hub et transformers — modèles open source, pipelines NLP/vision, Stable Diffusion, Gemma, Qwen.",
+      "docUrl": "https://huggingface.co/docs",
+      "phaseId": "ai",
+      "layerId": "ai-ml",
+      "relatedConceptIds": [
+        "rag"
+      ]
+    },
+    {
+      "id": "inference-locale-ia",
+      "title": "Inférence IA locale",
+      "description": "Déploiement local, intégration et inférence de modèles quantifiés (Qwen, Gemma, Stable Diffusion) avec Ollama, PyTorch et Hugging Face — environnement GPU RTX 3090 24 Go VRAM.",
+      "docUrl": "https://ollama.com/",
+      "phaseId": "ai",
+      "layerId": "ai-ml",
+      "relatedConceptIds": [
+        "rag"
+      ]
+    },
+    {
+      "id": "rag-prototyping",
+      "title": "RAG",
+      "description": "Prototypage RAG en TypeScript — ingestion, embeddings, recherche sémantique de documents et génération de réponses contextualisées.",
+      "docUrl": "https://www.pinecone.io/learn/retrieval-augmented-generation/",
+      "phaseId": "ai",
+      "layerId": "ai-ml",
+      "relatedConceptIds": [
+        "rag",
+        "mcp"
+      ]
+    },
+    {
+      "id": "mcp-prototyping",
+      "title": "MCP",
+      "description": "Model Context Protocol — exposition d'outils métier consommables par un assistant IA, prototypage TypeScript.",
+      "docUrl": "https://modelcontextprotocol.io/",
+      "phaseId": "ai",
+      "layerId": "ai-ml",
+      "relatedConceptIds": [
+        "mcp",
+        "rag"
+      ]
+    },
+    {
+      "id": "openrouter",
+      "title": "OpenRouter",
+      "description": "Agrégateur de modèles LLM — routage multi-fournisseurs pour prototypage et expérimentation.",
+      "docUrl": "https://openrouter.ai/docs",
+      "phaseId": "ai",
+      "layerId": "ai-ml",
+      "relatedConceptIds": []
+    },
+    {
+      "id": "replicate",
+      "title": "Replicate",
+      "description": "API modèles ML cloud — inférence image/texte, veille et prototypage rapide.",
+      "docUrl": "https://replicate.com/docs",
+      "phaseId": "ai",
+      "layerId": "ai-ml",
+      "relatedConceptIds": []
+    },
+    {
+      "id": "cursor",
+      "title": "Cursor",
+      "description": "IDE IA-first — agents, édition contextuelle, prototypage accéléré au quotidien.",
+      "docUrl": "https://docs.cursor.com/",
+      "phaseId": "development",
+      "layerId": "tools",
+      "relatedConceptIds": []
+    },
+    {
+      "id": "ai-dev-assistants",
+      "title": "Assistants IA de développement",
+      "description": "Outils de développement IA — Claude Code, Cline, RooCode, Bolt, Antigravity, Windsurf. Prototypage, veille, expérimentation et développement assisté.",
+      "docUrl": "https://docs.anthropic.com/en/docs/claude-code",
+      "phaseId": "development",
+      "layerId": "tools",
+      "relatedConceptIds": []
+    },
+    {
+      "id": "jwt",
+      "title": "JWT",
+      "description": "Tokens signés stateless — claims, expiration, intégration API REST (Kosmolab, NestJS).",
+      "docUrl": "https://jwt.io/introduction",
+      "phaseId": "development",
+      "layerId": "backend",
+      "relatedConceptIds": [
+        "auth"
+      ]
+    },
+    {
+      "id": "webrtc",
+      "title": "WebRTC",
+      "description": "Communication temps réel P2P — audio, vidéo, data channels (apps mobiles).",
+      "docUrl": "https://webrtc.org/getting-started/overview",
+      "phaseId": "development",
+      "layerId": "mobile",
+      "relatedConceptIds": []
+    },
+    {
+      "id": "architecture-applicative",
+      "title": "Architecture applicative",
+      "description": "Découper en applications, frontends, backends, APIs et intégrations — flux inter-services (Kosmolab web/mobile/API).",
+      "docUrl": "https://c4model.com/",
+      "phaseId": "design",
+      "layerId": "product",
+      "relatedConceptIds": [
+        "monolithe-modulaire"
+      ]
+    },
+    {
+      "id": "architecture-logicielle",
+      "title": "Architecture logicielle",
+      "description": "Organisation interne du code — modules, patterns, dépendances, monolithe modulaire NestJS.",
+      "docUrl": "https://martinfowler.com/architecture/",
+      "phaseId": "design",
+      "layerId": "backend",
+      "relatedConceptIds": [
+        "monolithe-modulaire",
+        "separation-of-concerns",
+        "ioc-di"
+      ]
+    },
+    {
+      "id": "architecture-technique",
+      "title": "Architecture technique",
+      "description": "Infra, cloud, CI/CD, observabilité, scalabilité — AWS, Docker, monorepo, déploiement prod.",
+      "docUrl": "https://12factor.net/",
+      "phaseId": "design",
+      "layerId": "infra",
+      "relatedConceptIds": [
+        "monorepo"
+      ]
+    },
+    {
+      "id": "html",
+      "title": "HTML",
+      "description": "Sémantique, accessibilité, structure — base de toutes les interfaces web.",
+      "docUrl": "https://developer.mozilla.org/fr/docs/Web/HTML",
+      "phaseId": "development",
+      "layerId": "frontend",
+      "relatedConceptIds": []
+    },
+    {
+      "id": "css",
+      "title": "CSS",
+      "description": "Layout, responsive, animations natives — fondation avant Tailwind/SASS.",
+      "docUrl": "https://developer.mozilla.org/fr/docs/Web/CSS",
+      "phaseId": "development",
+      "layerId": "frontend",
+      "relatedConceptIds": [
+        "design-system"
+      ]
+    },
+    {
+      "id": "python",
+      "title": "Python",
+      "description": "Scripts, APIs desktop Interax — terminaux RFID, interfaçage Symfony ↔ Python.",
+      "docUrl": "https://docs.python.org/3/",
+      "phaseId": "development",
+      "layerId": "backend",
+      "relatedConceptIds": [
+        "desktop-development"
+      ]
+    },
+    {
+      "id": "deno",
+      "title": "Deno",
+      "description": "Runtime TypeScript — Supabase Edge Functions Qwote, serverless Deno deploy.",
+      "docUrl": "https://docs.deno.com/",
+      "phaseId": "development",
+      "layerId": "backend",
+      "relatedConceptIds": []
+    },
+    {
+      "id": "doctrine",
+      "title": "Doctrine ORM",
+      "description": "ORM Symfony — entités, migrations, DQL, API Interax PostgreSQL.",
+      "docUrl": "https://www.doctrine-project.org/projects/doctrine-orm/en/latest/",
+      "phaseId": "development",
+      "layerId": "data",
+      "relatedConceptIds": [
+        "repository-pattern"
+      ]
+    },
+    {
+      "id": "aspnet",
+      "title": "ASP.NET",
+      "description": "Web MVC et Core — controllers, Razor, ViewModels, pipeline CEGI Santé.",
+      "docUrl": "https://learn.microsoft.com/en-us/aspnet/core/",
+      "phaseId": "development",
+      "layerId": "backend",
+      "relatedConceptIds": [
+        "ioc-di",
+        "schema-chemin-donnees",
+        "action-filters"
+      ]
+    },
+    {
+      "id": "winforms",
+      "title": "WinForms",
+      "description": "Desktop C# — gestion stock Diatem, logiciel métier WinForms .NET.",
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/desktop/winforms/",
+      "phaseId": "development",
+      "layerId": "backend",
+      "relatedConceptIds": [
+        "desktop-development"
+      ]
+    },
+    {
+      "id": "qt-designer",
+      "title": "Qt Designer",
+      "description": "UI desktop Python — terminaux RFID Interax, interfaces locales club sport.",
+      "docUrl": "https://doc.qt.io/qtforpython-6/",
+      "phaseId": "development",
+      "layerId": "tools",
+      "relatedConceptIds": [
+        "desktop-development"
+      ]
+    },
+    {
+      "id": "react-email",
+      "title": "React Email",
+      "description": "Templates email React — digest Kosmolab, notifications, composants réutilisables.",
+      "docUrl": "https://react.email/docs/introduction",
+      "phaseId": "development",
+      "layerId": "frontend",
+      "relatedConceptIds": [
+        "email-transactionnel"
+      ]
+    },
+    {
+      "id": "brevo",
+      "title": "Brevo",
+      "description": "Envoi transactionnel SMTP/API — emails Kosmolab, campagnes, délivrabilité.",
+      "docUrl": "https://developers.brevo.com/",
+      "phaseId": "development",
+      "layerId": "infra",
+      "relatedConceptIds": [
+        "email-transactionnel"
+      ]
+    },
+    {
+      "id": "chrome-extension",
+      "title": "Extensions Chrome (MV3)",
+      "description": "Manifest V3 — injection shortcodes, content scripts, popup config (projet 2023).",
+      "docUrl": "https://developer.chrome.com/docs/extensions/mv3/",
+      "phaseId": "development",
+      "layerId": "frontend",
+      "relatedConceptIds": []
+    },
+    {
+      "id": "pdf-export",
+      "title": "Export PDF",
+      "description": "Génération devis PDF Qwote — mise en page, partage client, versioning.",
+      "docUrl": "https://developer.mozilla.org/en-US/docs/Web/API/Window/print",
+      "phaseId": "development",
+      "layerId": "backend",
+      "relatedConceptIds": []
+    },
+    {
+      "id": "slack",
+      "title": "Slack",
+      "description": "Communication équipe — coordination client/agence, notifications projet.",
+      "docUrl": "https://api.slack.com/",
+      "phaseId": "need",
+      "layerId": "tools",
+      "relatedConceptIds": []
+    },
+    {
+      "id": "zsh",
+      "title": "ZSH",
+      "description": "Shell et productivité terminal — scripts, aliases, workflow DevOps local.",
+      "docUrl": "https://zsh.sourceforge.io/Doc/",
+      "phaseId": "infra",
+      "layerId": "tools",
+      "relatedConceptIds": []
+    },
+    {
+      "id": "rfid-integration",
+      "title": "Intégration RFID",
+      "description": "Contrôle d'accès club sport Interax — cartes RFID, terminaux, API Python ↔ Symfony.",
+      "docUrl": "https://en.wikipedia.org/wiki/Radio-frequency_identification",
+      "phaseId": "development",
+      "layerId": "mobile",
+      "relatedConceptIds": []
+    },
+    {
+      "id": "geo-search",
+      "title": "Recherche géolocalisée",
+      "description": "Filtres géo, cartes, recherche proximité — PostGIS Kosmolab, Mapbox.",
+      "docUrl": "https://postgis.net/documentation/",
+      "phaseId": "development",
+      "layerId": "data",
+      "relatedConceptIds": [
+        "geolocalisation"
+      ]
+    },
+    {
+      "id": "saas-produit",
+      "title": "Produit SaaS",
+      "description": "Abonnements, crédits, freemium — modèle économique Qwote & Kosmolab Premium.",
+      "docUrl": "https://www.saastr.com/",
+      "phaseId": "design",
+      "layerId": "product",
+      "relatedConceptIds": [
+        "paiements-en-ligne"
+      ]
+    },
+    {
+      "id": "documentation-fonctionnelle",
+      "title": "Documentation fonctionnelle",
+      "description": "Specs, user stories, critères d'acceptation — livrables Agile Arpejio.",
+      "docUrl": "https://www.mountaingoatsoftware.com/agile/user-stories",
+      "phaseId": "need",
+      "layerId": "product",
+      "relatedConceptIds": []
+    },
+    {
+      "id": "relation-client",
+      "title": "Relation client",
+      "description": "Prototypage, itérations, maintenance évolutive — freelance Arpejio direct client.",
+      "docUrl": "https://www.arpejio.com/",
+      "phaseId": "need",
+      "layerId": "product",
+      "relatedConceptIds": []
+    },
+    {
+      "id": "audit-refactoring",
+      "title": "Audit & refactoring",
+      "description": "Stabilisation codebase legacy — Ureko React Native, dette technique, plan de reprise.",
+      "docUrl": "https://martinfowler.com/articles/technicalDebt.html",
+      "phaseId": "quality",
+      "layerId": "backend",
+      "relatedConceptIds": []
+    },
+    {
+      "id": "cms-headless",
+      "title": "Headless CMS",
+      "description": "Contenu découplé du front — API Strapi/Payload, consommation Next.js.",
+      "docUrl": "https://strapi.io/headless-cms",
+      "phaseId": "development",
+      "layerId": "backend",
+      "relatedConceptIds": [
+        "headless-cms",
+        "cms"
+      ]
     }
   ],
   "concepts": [
@@ -1142,9 +1598,12 @@
       "category": "architecture",
       "relatedSkillIds": [
         "nestjs",
-        "monorepo-architecture",
+        "turborepo",
+        "nx",
         "architecture-metier",
-        "lead-technique"
+        "lead-technique",
+        "architecture-applicative",
+        "architecture-logicielle"
       ]
     },
     {
@@ -1160,13 +1619,13 @@
     },
     {
       "id": "validation-schema",
-      "title": "Validation / Schema",
-      "description": "Typage et validation à la frontière — Prisma, Zod, contrats OpenAPI.",
+      "title": "Validation",
+      "description": "Contrôler les données à la frontière — schémas, parse, contrats API, typage runtime (Zod, OpenAPI, Prisma).",
       "docUrl": "https://zod.dev/",
       "order": 4,
       "category": "data",
       "relatedSkillIds": [
-        "openapi-swagger",
+        "openapi",
         "prisma",
         "zod",
         "typescript"
@@ -1196,84 +1655,31 @@
       ]
     },
     {
-      "id": "webrtc",
-      "title": "WebRTC",
-      "description": "Communication temps réel peer-to-peer — apps mobiles avec audio/vidéo.",
-      "docUrl": "https://webrtc.org/getting-started/overview",
-      "order": 7,
-      "category": "realtime",
-      "relatedSkillIds": [
-        "react-native"
-      ]
-    },
-    {
       "id": "agent-conversationnel",
       "title": "Agent conversationnel",
-      "description": "État persisté, prompts structurés et orchestration multi-tours — Qwote assistant.",
+      "description": "Collecter et affiner un besoin par conversation — prompts structurés, multi-tours, analyse documentaire (Qwote).",
       "docUrl": "https://platform.openai.com/docs/guides/agents",
       "order": 8,
       "category": "ai",
       "relatedSkillIds": [
         "pipeline-ia-qwote",
-        "agent-ia-conversationnel"
+        "agent-ia-conversationnel",
+        "openai-api",
+        "rag-prototyping",
+        "mcp-prototyping"
       ]
     },
     {
-      "id": "jwt-auth",
-      "title": "JWT & Auth",
-      "description": "Authentification stateless — Kosmolab, APIs REST, sessions sécurisées.",
-      "docUrl": "https://jwt.io/introduction",
+      "id": "auth",
+      "title": "Authentification",
+      "description": "Identifier et autoriser les utilisateurs — sessions, tokens, guards, RBAC, sécurisation des APIs.",
+      "docUrl": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/04-Authentication_Testing/README",
       "order": 9,
       "category": "security",
       "relatedSkillIds": [
-        "nestjs"
-      ]
-    },
-    {
-      "id": "redux-concept",
-      "title": "Redux (pattern)",
-      "description": "Store central, actions et reducers — flux unidirectionnel pour état complexe.",
-      "docUrl": "https://redux.js.org/tutorials/essentials/part-1-overview-concepts",
-      "order": 10,
-      "category": "frontend",
-      "relatedSkillIds": [
-        "redux",
-        "react-native"
-      ]
-    },
-    {
-      "id": "zustand-concept",
-      "title": "Zustand (pattern)",
-      "description": "Store minimal par hooks — alternative légère à Redux pour état global.",
-      "docUrl": "https://zustand.docs.pmnd.rs/getting-started/introduction",
-      "order": 11,
-      "category": "frontend",
-      "relatedSkillIds": [
-        "zustand",
-        "react-native"
-      ]
-    },
-    {
-      "id": "tanstack-query-concept",
-      "title": "TanStack Query (pattern)",
-      "description": "Server state vs client state — cache, staleTime, invalidation, pas du Redux.",
-      "docUrl": "https://tanstack.com/query/latest/docs/framework/react/overview",
-      "order": 12,
-      "category": "frontend",
-      "relatedSkillIds": [
-        "tanstack-query"
-      ]
-    },
-    {
-      "id": "zod-concept",
-      "title": "Zod (pattern)",
-      "description": "Parse, don't validate — schéma = type, safeParse aux frontières du système.",
-      "docUrl": "https://zod.dev/basics",
-      "order": 13,
-      "category": "data",
-      "relatedSkillIds": [
-        "zod",
-        "typescript"
+        "jwt",
+        "nestjs",
+        "supabase"
       ]
     },
     {
@@ -1284,9 +1690,8 @@
       "order": 14,
       "category": "frontend",
       "relatedSkillIds": [
-        "react-hooks-state",
-        "nextjs",
-        "nestjs"
+        "react",
+        "nextjs"
       ]
     },
     {
@@ -1297,7 +1702,7 @@
       "order": 15,
       "category": "async",
       "relatedSkillIds": [
-        "dotnet"
+        "dotnet-core"
       ]
     },
     {
@@ -1308,7 +1713,7 @@
       "order": 16,
       "category": "async",
       "relatedSkillIds": [
-        "dotnet"
+        "dotnet-core"
       ]
     },
     {
@@ -1319,7 +1724,7 @@
       "order": 17,
       "category": "async",
       "relatedSkillIds": [
-        "dotnet"
+        "dotnet-core"
       ]
     },
     {
@@ -1330,53 +1735,21 @@
       "order": 18,
       "category": "architecture",
       "relatedSkillIds": [
-        "dotnet",
+        "dotnet-core",
         "nestjs"
       ]
     },
     {
-      "id": "lazy-dependency",
-      "title": "LazyDependency",
-      "description": "Charger une dépendance seulement à la première utilisation — perf démarrage, services Symfony lazy.",
-      "docUrl": "https://symfony.com/doc/current/service_container/lazy_services.html",
+      "id": "lazy-loading",
+      "title": "Lazy loading",
+      "description": "Charger une ressource ou dépendance à la demande — perf démarrage, services lazy, eager vs lazy fetch.",
+      "docUrl": "https://en.wikipedia.org/wiki/Lazy_loading",
       "order": 19,
       "category": "architecture",
       "relatedSkillIds": [
         "symfony",
-        "dotnet"
-      ]
-    },
-    {
-      "id": "dbcontext",
-      "title": "DbContext",
-      "description": "Session EF avec la BDD — requêtes, tracking, SaveChanges, cycle de vie par requête HTTP.",
-      "docUrl": "https://learn.microsoft.com/en-us/ef/core/dbcontext-configuration/",
-      "order": 20,
-      "category": "data",
-      "relatedSkillIds": [
-        "dotnet"
-      ]
-    },
-    {
-      "id": "ef-mapping",
-      "title": "Mapping EF (OnModelCreating)",
-      "description": "Configurer entités, relations et schémas via Fluent API — PersonneEntityMapping, code-first.",
-      "docUrl": "https://learn.microsoft.com/en-us/ef/core/modeling/",
-      "order": 21,
-      "category": "data",
-      "relatedSkillIds": [
-        "dotnet"
-      ]
-    },
-    {
-      "id": "ef-include",
-      "title": "EF Include (eager loading)",
-      "description": "Charger les relations en une requête avec Include — trade-off perf vs volume mémoire.",
-      "docUrl": "https://learn.microsoft.com/en-us/ef/core/querying/related-data/eager",
-      "order": 22,
-      "category": "data",
-      "relatedSkillIds": [
-        "dotnet"
+        "dotnet-core",
+        "entity-framework"
       ]
     },
     {
@@ -1387,7 +1760,7 @@
       "order": 23,
       "category": "architecture",
       "relatedSkillIds": [
-        "dotnet"
+        "dotnet-framework"
       ]
     },
     {
@@ -1398,7 +1771,7 @@
       "order": 24,
       "category": "architecture",
       "relatedSkillIds": [
-        "dotnet"
+        "dotnet-core"
       ]
     },
     {
@@ -1409,7 +1782,7 @@
       "order": 25,
       "category": "data",
       "relatedSkillIds": [
-        "dotnet"
+        "dotnet-core"
       ]
     },
     {
@@ -1420,7 +1793,7 @@
       "order": 26,
       "category": "architecture",
       "relatedSkillIds": [
-        "dotnet",
+        "dotnet-core",
         "nestjs"
       ]
     },
@@ -1432,7 +1805,7 @@
       "order": 27,
       "category": "architecture",
       "relatedSkillIds": [
-        "dotnet"
+        "dotnet-framework"
       ]
     },
     {
@@ -1443,19 +1816,20 @@
       "order": 28,
       "category": "architecture",
       "relatedSkillIds": [
-        "dotnet"
+        "dotnet-core"
       ]
     },
     {
-      "id": "event-emitter",
-      "title": "EventEmitter (Node.js)",
-      "description": "Émettre et écouter des événements in-process — fondation du pattern pub/sub côté Node.",
-      "docUrl": "https://nodejs.org/api/events.html",
+      "id": "pub-sub",
+      "title": "Pub / Sub",
+      "description": "Publier et s'abonner à des événements — EventEmitter, observables, bus applicatif, découplage inter-modules.",
+      "docUrl": "https://en.wikipedia.org/wiki/Publish%E2%80%93subscribe_pattern",
       "order": 29,
       "category": "architecture",
       "relatedSkillIds": [
         "nodejs",
-        "nestjs"
+        "nestjs",
+        "socketio-realtime"
       ]
     },
     {
@@ -1466,7 +1840,7 @@
       "order": 30,
       "category": "async",
       "relatedSkillIds": [
-        "dotnet"
+        "dotnet-core"
       ]
     },
     {
@@ -1477,7 +1851,7 @@
       "order": 31,
       "category": "async",
       "relatedSkillIds": [
-        "dotnet"
+        "dotnet-core"
       ]
     },
     {
@@ -1488,7 +1862,7 @@
       "order": 32,
       "category": "async",
       "relatedSkillIds": [
-        "dotnet",
+        "dotnet-core",
         "nodejs"
       ]
     },
@@ -1500,29 +1874,227 @@
       "order": 33,
       "category": "data",
       "relatedSkillIds": [
-        "dotnet"
+        "entity-framework"
       ]
     },
     {
-      "id": "ajax-concept",
-      "title": "AJAX (pattern)",
-      "description": "Mettre à jour le DOM sans rechargement — fondation des SPA modernes.",
-      "docUrl": "https://developer.mozilla.org/fr/docs/Web/Guide/AJAX",
-      "order": 34,
+      "id": "react-hooks",
+      "title": "React Hooks",
+      "description": "useState, useEffect, useMemo, useCallback — état et effets dans les composants fonctionnels.",
+      "docUrl": "https://react.dev/reference/react/hooks",
+      "order": 36,
       "category": "frontend",
       "relatedSkillIds": [
-        "ajax",
-        "jquery"
+        "react",
+        "nextjs",
+        "react-native"
       ]
     },
     {
-      "id": "patch-package",
-      "title": "patch-package",
-      "description": "Corriger node_modules de façon reproductible via des patches versionnés.",
-      "docUrl": "https://github.com/ds300/patch-package",
-      "order": 35,
-      "category": "tooling",
-      "relatedSkillIds": []
+      "id": "react-context",
+      "title": "React Context",
+      "description": "Partager état sans prop drilling — createContext, useContext, composition.",
+      "docUrl": "https://react.dev/learn/passing-data-deeply-with-context",
+      "order": 37,
+      "category": "frontend",
+      "relatedSkillIds": [
+        "react",
+        "nextjs"
+      ]
+    },
+    {
+      "id": "unit-testing",
+      "title": "Tests unitaires",
+      "description": "Isoler une unité de code, mocks, pattern AAA — Vitest, xUnit, Jest.",
+      "docUrl": "https://martinfowler.com/bliki/UnitTest.html",
+      "order": 38,
+      "category": "quality",
+      "relatedSkillIds": [
+        "vitest",
+        "dotnet-core",
+        "dotnet-framework"
+      ]
+    },
+    {
+      "id": "api-testing",
+      "title": "Tests API",
+      "description": "Contract testing, assertions HTTP, scénarios d'intégration — manuel et CI.",
+      "docUrl": "https://martinfowler.com/articles/practical-test-pyramid.html",
+      "order": 39,
+      "category": "quality",
+      "relatedSkillIds": [
+        "postman",
+        "newman",
+        "openapi"
+      ]
+    },
+    {
+      "id": "design-system",
+      "title": "Design system",
+      "description": "Tokens, composants réutilisables, documentation — cohérence web/mobile.",
+      "docUrl": "https://www.designsystems.com/",
+      "order": 40,
+      "category": "frontend",
+      "relatedSkillIds": [
+        "figma",
+        "tailwind",
+        "tamagui",
+        "emotion",
+        "styled-components",
+        "material-ui"
+      ]
+    },
+    {
+      "id": "monorepo",
+      "title": "Monorepo",
+      "description": "Plusieurs packages/apps dans un même dépôt — workspaces, dépendances internes.",
+      "docUrl": "https://monorepo.tools/",
+      "order": 41,
+      "category": "architecture",
+      "relatedSkillIds": [
+        "turborepo",
+        "nx",
+        "yarn",
+        "pnpm",
+        "npm"
+      ]
+    },
+    {
+      "id": "rag",
+      "title": "RAG (Retrieval Augmented Generation)",
+      "description": "Enrichir un LLM avec des documents indexés — ingestion, chunking, embeddings, recherche sémantique.",
+      "docUrl": "https://www.pinecone.io/learn/retrieval-augmented-generation/",
+      "order": 42,
+      "category": "ai",
+      "relatedSkillIds": [
+        "rag-prototyping",
+        "huggingface",
+        "ollama",
+        "inference-locale-ia"
+      ]
+    },
+    {
+      "id": "mcp",
+      "title": "MCP (Model Context Protocol)",
+      "description": "Standard pour connecter des outils et données à un assistant IA — serveurs MCP, outils métier typés.",
+      "docUrl": "https://modelcontextprotocol.io/",
+      "order": 43,
+      "category": "ai",
+      "relatedSkillIds": [
+        "mcp-prototyping",
+        "rag-prototyping",
+        "cursor",
+        "ai-dev-assistants"
+      ]
+    },
+    {
+      "id": "headless-cms",
+      "title": "Headless CMS",
+      "description": "Séparer contenu et présentation — API REST/GraphQL, front Next.js consommateur.",
+      "docUrl": "https://strapi.io/headless-cms",
+      "order": 44,
+      "category": "architecture",
+      "relatedSkillIds": [
+        "strapi",
+        "payload",
+        "cms-headless",
+        "nextjs"
+      ]
+    },
+    {
+      "id": "cms",
+      "title": "CMS",
+      "description": "Gestion de contenu éditorial — WordPress, Drupal, headless ou monolithique.",
+      "docUrl": "https://developer.wordpress.org/",
+      "order": 45,
+      "category": "architecture",
+      "relatedSkillIds": [
+        "wordpress",
+        "drupal",
+        "strapi",
+        "payload"
+      ]
+    },
+    {
+      "id": "email-transactionnel",
+      "title": "Email transactionnel",
+      "description": "Notifications, digest, conformité — templates, délivrabilité, RGPD.",
+      "docUrl": "https://www.brevo.com/blog/transactional-email/",
+      "order": 46,
+      "category": "general",
+      "relatedSkillIds": [
+        "react-email",
+        "brevo",
+        "rgpd-conformite"
+      ]
+    },
+    {
+      "id": "desktop-development",
+      "title": "Développement desktop",
+      "description": "Applications natives bureau — WinForms C#, interfaces Python Qt.",
+      "docUrl": "https://learn.microsoft.com/en-us/dotnet/desktop/",
+      "order": 47,
+      "category": "general",
+      "relatedSkillIds": [
+        "winforms",
+        "qt-designer",
+        "python",
+        "csharp-lang"
+      ]
+    },
+    {
+      "id": "temps-reel",
+      "title": "Temps réel",
+      "description": "Messagerie, notifications, sync — WebSocket, WebRTC, cache Redis.",
+      "docUrl": "https://socket.io/docs/v4/",
+      "order": 48,
+      "category": "realtime",
+      "relatedSkillIds": [
+        "socketio-realtime",
+        "webrtc",
+        "redis-cache"
+      ]
+    },
+    {
+      "id": "geolocalisation",
+      "title": "Géolocalisation",
+      "description": "Recherche par proximité, filtres géo, cartographie — PostGIS, Mapbox.",
+      "docUrl": "https://postgis.net/",
+      "order": 49,
+      "category": "data",
+      "relatedSkillIds": [
+        "postgis-geospatial",
+        "mapbox",
+        "geo-search"
+      ]
+    },
+    {
+      "id": "paiements-en-ligne",
+      "title": "Paiements en ligne",
+      "description": "Abonnements, webhooks, idempotence — Stripe, Premium SaaS.",
+      "docUrl": "https://stripe.com/docs/payments",
+      "order": 50,
+      "category": "general",
+      "relatedSkillIds": [
+        "stripe-payments",
+        "webhooks",
+        "saas-produit"
+      ]
+    },
+    {
+      "id": "api-rest",
+      "title": "API REST",
+      "description": "Ressources HTTP, contrats, documentation — NestJS, Express, Symfony, OpenAPI.",
+      "docUrl": "https://restfulapi.net/",
+      "order": 51,
+      "category": "architecture",
+      "relatedSkillIds": [
+        "nestjs",
+        "express",
+        "symfony",
+        "openapi",
+        "swagger"
+      ]
     }
   ]
 }

@@ -1,4 +1,5 @@
 import type { Concept, LadderData, SelectedItem, Skill } from '../types';
+import { useT } from '../i18n/LocaleContext';
 import styles from './DetailPanel.module.css';
 
 interface Props {
@@ -9,6 +10,8 @@ interface Props {
 }
 
 export default function DetailPanel({ selected, data, onSelect, onClose }: Props) {
+  const t = useT();
+
   if (!selected) return null;
 
   const { type, item } = selected;
@@ -29,23 +32,23 @@ export default function DetailPanel({ selected, data, onSelect, onClose }: Props
         role="dialog"
         aria-labelledby="detail-title"
       >
-        <button type="button" className={styles.close} onClick={onClose} aria-label="Fermer">
+        <button type="button" className={styles.close} onClick={onClose} aria-label={t('close')}>
           ×
         </button>
-        <span className={styles.badge}>{type === 'skill' ? 'Compétence' : 'Concept'}</span>
+        <span className={styles.badge}>{type === 'skill' ? t('skillBadge') : t('conceptBadge')}</span>
         <h2 id="detail-title" className={styles.title}>
           {item.title}
         </h2>
         <p className={styles.description}>{item.description}</p>
         {item.docUrl && (
           <a href={item.docUrl} target="_blank" rel="noopener noreferrer" className={styles.link}>
-            Documentation →
+            {t('documentation')}
           </a>
         )}
         {related.length > 0 && (
           <div className={styles.related}>
             <h3 className={styles.relatedTitle}>
-              {type === 'skill' ? 'Concepts liés' : 'Compétences liées'}
+              {type === 'skill' ? t('relatedConcepts') : t('relatedSkills')}
             </h3>
             <ul className={styles.relatedList}>
               {related.map((rel) => (

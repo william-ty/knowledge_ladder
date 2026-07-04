@@ -1,13 +1,16 @@
-import { useState } from 'react';
-import type { EmphasisMode, LadderData, Layer, SelectedItem, Skill } from '../types';
+import { useMemo, useState } from 'react';
+import { useT } from '../i18n/LocaleContext';
+import type { ContentMode, LadderData, SelectedItem } from '../types';
+import { conceptsForPhaseLayer, countConceptsForPhase, placeConcepts } from '../utils/conceptPlacement';
 import styles from './StrataLadder.module.css';
-
 interface Props {
   data: LadderData;
-  emphasis: EmphasisMode;
+  contentMode: ContentMode;
   highlightedSkillIds: Set<string>;
+  highlightedConceptIds: Set<string>;
   onSelect: (item: SelectedItem) => void;
   onHoverSkill: (skillId: string | null) => void;
+  onHoverConcept: (conceptId: string | null) => void;
 }
 
 const LAYER_TONES: Record<string, string> = {
@@ -23,37 +26,48 @@ const LAYER_TONES: Record<string, string> = {
 
 export default function StrataLadder({
   data,
-  emphasis,
+  contentMode,
   highlightedSkillIds,
+  highlightedConceptIds,
   onSelect,
   onHoverSkill,
+  onHoverConcept,
 }: Props) {
+  const t = useT();
   const phases = [...data.phases].sort((a, b) => a.order - b.order);
   const layers = [...data.layers].sort((a, b) => a.order - b.order);
   const [hoveredPhaseId, setHoveredPhaseId] = useState<string | null>(null);
+  const isConcepts = contentMode === 'concepts';
 
-  function skillsForPhase(phaseId: string): Skill[] {
-    return data.skills.filter((s) => s.phaseId === phaseId);
+  const placedConcepts = useMemo(() => placeConcepts(data), [data]);
+
+  function skillsForPhase(phaseId: string) {
+    return data.skills.filter((skill) => skill.phaseId === phaseId);
   }
 
-  function skillsByLayer(phaseId: string): { layer: Layer; skills: Skill[] }[] {
-    return layers
-      .map((layer) => ({
-        layer,
-        skills: data.skills.filter((s) => s.phaseId === phaseId && s.layerId === layer.id),
-      }))
-      .filter((g) => g.skills.length > 0);
+  function layerGroupsForPhase(phaseId: string) {
+    return layers.map((layer) => ({
+      layer,
+      skills: data.skills.filter((skill) => skill.phaseId === phaseId && skill.layerId === layer.id),
+      concepts: conceptsForPhaseLayer(placedConcepts, phaseId, layer.id),
+    }));
   }
 
-  const activePhases = phases.filter((p) => skillsForPhase(p.id).length > 0);
-  const dimmed = emphasis === 'night';
-
+  const activePhases = phases;
   return (
-    <div className={`${styles.wrap} ${dimmed ? styles.dimmed : ''}`}>
-      <ol className={styles.ladder} aria-label="Échelle verticale du cycle de vie">
+    <div className={`${styles.wrap} ${isConcepts ? styles.conceptsMode : ''}`}>
+      <ol
+        className={styles.ladder}
+        aria-label={isConcepts ? t('ladderConcepts') : t('ladderSkills')}
+      >
         {activePhases.map((phase, index) => {
-          const groups = skillsByLayer(phase.id);
           const isActive = hoveredPhaseId === phase.id;
+          const count = isConcepts
+            ? countConceptsForPhase(placedConcepts, phase.id)
+            : skillsForPhase(phase.id).length;
+          const groups = layerGroupsForPhase(phase.id).filter((group) =>
+            isConcepts ? group.concepts.length > 0 : group.skills.length > 0,
+          );
 
           return (
             <li
@@ -70,40 +84,75 @@ export default function StrataLadder({
               <div className={styles.rungBody}>
                 <header className={styles.rungHeader}>
                   <h2 className={styles.rungTitle}>{phase.label}</h2>
-                  <span className={styles.rungCount}>{skillsForPhase(phase.id).length} compétences</span>
+                  <span className={styles.rungCount}>
+                    {count} {isConcepts ? t('conceptsCount') : t('skillsCount')}
+                  </span>
                 </header>
 
                 <div className={styles.layerGroups}>
-                  {groups.map(({ layer, skills }) => (
-                    <div
-                      key={layer.id}
-                      className={styles.layerGroup}
-                      style={{
-                        borderLeftColor: LAYER_TONES[layer.id] || '#ccc',
-                        background: `linear-gradient(90deg, ${LAYER_TONES[layer.id] || '#eee'}66 0%, transparent 70%)`,
-                      }}
-                    >
-                      <span className={styles.layerLabel}>{layer.label}</span>
-                      <div className={styles.chips}>
-                        {skills.map((skill) => (
-                          <button
-                            key={skill.id}
-                            type="button"
-                            className={`${styles.skillNode} ${
-                              highlightedSkillIds.has(skill.id) ? styles.highlighted : ''
-                            }`}
-                            onClick={() => onSelect({ type: 'skill', item: skill })}
-                            onMouseEnter={() => onHoverSkill(skill.id)}
-                            onMouseLeave={() => onHoverSkill(null)}
-                          >
-                            {skill.title}
-                          </button>
-                        ))}
+                  {groups.length === 0 ? (
+                    <p className={styles.emptyPhase}>{t('emptyPhase')}</p>
+                  ) : isConcepts ? (
+                    groups.map(({ layer, concepts }) => (
+                      <div
+                        key={layer.id}
+                        className={styles.layerGroup}
+                        style={{
+                          borderLeftColor: LAYER_TONES[layer.id] || '#ccc',
+                          background: `linear-gradient(90deg, ${LAYER_TONES[layer.id] || '#eee'}66 0%, transparent 70%)`,
+                        }}
+                      >
+                        <span className={styles.layerLabel}>{layer.label}</span>
+                        <div className={styles.chips}>
+                          {concepts.map((concept) => (
+                            <button
+                              key={concept.id}
+                              type="button"
+                              className={`${styles.conceptNode} ${
+                                highlightedConceptIds.has(concept.id) ? styles.highlighted : ''
+                              }`}
+                              onClick={() => onSelect({ type: 'concept', item: concept })}
+                              onMouseEnter={() => onHoverConcept(concept.id)}
+                              onMouseLeave={() => onHoverConcept(null)}
+                            >
+                              <span className={styles.conceptTitle}>{concept.title}</span>
+                              <span className={styles.conceptCat}>{concept.category}</span>
+                            </button>
+                          ))}
+                        </div>
                       </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+                    ))
+                  ) : (
+                    groups.map(({ layer, skills }) => (
+                      <div
+                        key={layer.id}
+                        className={styles.layerGroup}
+                        style={{
+                          borderLeftColor: LAYER_TONES[layer.id] || '#ccc',
+                          background: `linear-gradient(90deg, ${LAYER_TONES[layer.id] || '#eee'}66 0%, transparent 70%)`,
+                        }}
+                      >
+                        <span className={styles.layerLabel}>{layer.label}</span>
+                        <div className={styles.chips}>
+                          {skills.map((skill) => (
+                            <button
+                              key={skill.id}
+                              type="button"
+                              className={`${styles.skillNode} ${
+                                highlightedSkillIds.has(skill.id) ? styles.highlighted : ''
+                              }`}
+                              onClick={() => onSelect({ type: 'skill', item: skill })}
+                              onMouseEnter={() => onHoverSkill(skill.id)}
+                              onMouseLeave={() => onHoverSkill(null)}
+                            >
+                              {skill.title}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>              </div>
             </li>
           );
         })}

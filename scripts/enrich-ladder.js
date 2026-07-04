@@ -14,12 +14,12 @@ const phaseMap = {
 };
 
 data.phases = [
-  { id: 'need', label: 'Identification du besoin', order: 1 },
-  { id: 'design', label: 'Conception', order: 2 },
-  { id: 'development', label: 'Développement', order: 3 },
-  { id: 'quality', label: 'Tests', order: 4 },
-  { id: 'infra', label: 'Infra / DevOps', order: 5 },
-  { id: 'ai', label: 'IA', order: 6 },
+  { id: 'need', label: 'Analyse (spécification & cadrage)', order: 1 },
+  { id: 'design', label: 'Conception (architecture, modélisation & maquettes UX/UI)', order: 2 },
+  { id: 'development', label: 'Réalisation (programmation)', order: 3 },
+  { id: 'ai', label: 'IA (intégration & workflows)', order: 4 },
+  { id: 'quality', label: 'Validation (tests & qualité)', order: 5 },
+  { id: 'infra', label: 'Livraison (infra & déploiement)', order: 6 },
 ];
 
 if (!data.layers.some((l) => l.id === 'tools')) {

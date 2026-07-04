@@ -12,12 +12,15 @@ import {
   updateSkill,
 } from '../api';
 import { ConceptForm, SkillForm } from '../admin/AdminForms';
+import LanguageToggle from '../components/LanguageToggle';
+import { useLocale } from '../i18n/LocaleContext';
 import type { Concept, LadderData, Skill } from '../types';
 import styles from './AdminPage.module.css';
 
 type Tab = 'skills' | 'concepts';
 
 export default function AdminPage() {
+  const { locale, setLocale, t } = useLocale();
   const [authenticated, setAuthenticated] = useState<boolean | null>(null);
   const [data, setData] = useState<LadderData | null>(null);
   const [tab, setTab] = useState<Tab>('skills');
@@ -58,7 +61,11 @@ export default function AdminPage() {
   }
 
   if (authenticated === null || !data) {
-    return <div className={styles.page}><p className={styles.loading}>Chargement…</p></div>;
+    return (
+      <div className={styles.page}>
+        <p className={styles.loading}>{t('loading')}</p>
+      </div>
+    );
   }
 
   const phaseLabel = (id: string) => data.phases.find((p) => p.id === id)?.label || id;
@@ -81,14 +88,23 @@ export default function AdminPage() {
     <div className={styles.page}>
       <header className={styles.header}>
         <div>
-          <h1 className={styles.title}>Knowledge Ladder — Admin</h1>
+          <h1 className={styles.title}>{t('adminTitle')}</h1>
           <Link to="/" className={styles.backLink}>
-            ← Voir la ladder publique
+            {t('adminBack')}
           </Link>
         </div>
-        <button type="button" onClick={handleLogout} className={styles.logoutBtn}>
-          Déconnexion
-        </button>
+        <div className={styles.headerActions}>
+          <LanguageToggle
+            locale={locale}
+            onChange={setLocale}
+            labelFr={t('langFr')}
+            labelEn={t('langEn')}
+            ariaLabel={t('langToggle')}
+          />
+          <button type="button" onClick={handleLogout} className={styles.logoutBtn}>
+            {t('adminLogout')}
+          </button>
+        </div>
       </header>
 
       <div className={styles.tabs}>
@@ -122,11 +138,11 @@ export default function AdminPage() {
             tab === 'skills' ? setEditingSkill('new') : setEditingConcept('new')
           }
         >
-          + Ajouter
+          {t('adminAdd')}
         </button>
         <input
           type="search"
-          placeholder="Rechercher…"
+          placeholder={t('adminSearch')}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           className={styles.search}
@@ -179,17 +195,17 @@ export default function AdminPage() {
             <tr>
               {tab === 'skills' ? (
                 <>
-                  <th>Titre</th>
-                  <th>Phase</th>
-                  <th>Couche</th>
-                  <th>Actions</th>
+                  <th>{t('adminTitleCol')}</th>
+                  <th>{t('adminPhaseCol')}</th>
+                  <th>{t('adminLayerCol')}</th>
+                  <th>{t('adminActionsCol')}</th>
                 </>
               ) : (
                 <>
-                  <th>Titre</th>
-                  <th>Catégorie</th>
-                  <th>Ordre</th>
-                  <th>Actions</th>
+                  <th>{t('adminTitleCol')}</th>
+                  <th>{t('adminCategoryCol')}</th>
+                  <th>{t('adminOrderCol')}</th>
+                  <th>{t('adminActionsCol')}</th>
                 </>
               )}
             </tr>
@@ -207,7 +223,7 @@ export default function AdminPage() {
                         onClick={() => setEditingSkill(skill)}
                         className={styles.editBtn}
                       >
-                        Edit
+                        {t('adminEdit')}
                       </button>
                       <button
                         type="button"
@@ -219,7 +235,7 @@ export default function AdminPage() {
                         }}
                         className={styles.deleteBtn}
                       >
-                        Delete
+                        {t('adminDelete')}
                       </button>
                     </td>
                   </tr>
@@ -235,7 +251,7 @@ export default function AdminPage() {
                         onClick={() => setEditingConcept(concept)}
                         className={styles.editBtn}
                       >
-                        Edit
+                        {t('adminEdit')}
                       </button>
                       <button
                         type="button"
@@ -247,7 +263,7 @@ export default function AdminPage() {
                         }}
                         className={styles.deleteBtn}
                       >
-                        Delete
+                        {t('adminDelete')}
                       </button>
                     </td>
                   </tr>

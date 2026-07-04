@@ -1,9 +1,23 @@
 .wrap {
-  transition: opacity 0.3s ease;
+  transition: opacity 0.2s ease;
 }
 
-.wrap.dimmed {
-  opacity: 0.45;
+.conceptsMode .rungActive .rungMarker,
+.conceptsMode .rung:hover .rungMarker {
+  background: var(--concept-accent);
+  box-shadow: 0 2px 10px rgba(58, 125, 184, 0.35);
+}
+
+.conceptsMode .rungHeader {
+  border-bottom-color: var(--concept-accent);
+}
+
+.conceptsMode .rungActive .rungTitle {
+  color: var(--concept-accent);
+}
+
+.conceptsMode .rungLine {
+  background: linear-gradient(180deg, var(--concept-accent) 0%, var(--day-border) 100%);
 }
 
 .ladder {
@@ -101,6 +115,14 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-height: 28px;
+}
+
+.emptyPhase {
+  margin: 0;
+  padding: 8px 12px;
+  color: var(--day-border);
+  font-size: 0.85rem;
 }
 
 .layerGroup {
@@ -156,6 +178,55 @@
 
 .skillNode.highlighted {
   outline: 2px solid var(--day-accent);
+  outline-offset: 1px;
+}
+
+.conceptNode {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  border: 1px solid rgba(58, 125, 184, 0.28);
+  background: rgba(255, 255, 255, 0.95);
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.76rem;
+  line-height: 1.25;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.conceptTitle {
+  font-weight: 600;
+  color: var(--day-text);
+}
+
+.conceptCat {
+  font-size: 0.62rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--day-muted);
+}
+
+.conceptNode:hover,
+.conceptNode.highlighted {
+  background: var(--concept-accent);
+  border-color: var(--concept-accent);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(58, 125, 184, 0.3);
+}
+
+.conceptNode:hover .conceptTitle,
+.conceptNode:hover .conceptCat,
+.conceptNode.highlighted .conceptTitle,
+.conceptNode.highlighted .conceptCat {
+  color: white;
+}
+
+.conceptNode.highlighted {
+  outline: 2px solid var(--concept-accent);
   outline-offset: 1px;
 }
 

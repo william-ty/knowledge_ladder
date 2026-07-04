@@ -1,30 +1,63 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { fetchLadder } from '../api';
-import ConceptStratum from '../components/ConceptStratum';
-import DayNightToggle from '../components/DayNightToggle';
+import ContentModeToggle from '../components/ContentModeToggle';
 import DetailPanel from '../components/DetailPanel';
+import LanguageToggle from '../components/LanguageToggle';
+import ProfileModeToggle from '../components/ProfileModeToggle';
 import SkillGrid from '../components/SkillGrid';
+import SoftSkillsView from '../components/SoftSkillsView';
 import StrataLadder from '../components/StrataLadder';
-import type { EmphasisMode, LadderData, SelectedItem } from '../types';
+import { useLocale } from '../i18n/LocaleContext';
+import { localizeLadderData } from '../i18n/ladder';
+import type { ContentMode, LadderData, ProfileMode, SelectedItem } from '../types';
 import styles from './HomePage.module.css';
 
 type ViewMode = 'strata' | 'grid';
 
+const PROFILE_STORAGE_KEY = 'knowledge-ladder-profile';
+
+function readStoredProfile(): ProfileMode {
+  try {
+    const stored = localStorage.getItem(PROFILE_STORAGE_KEY);
+    if (stored === 'professional' || stored === 'softSkills') return stored;
+    if (stored === 'personal') return 'softSkills';
+  } catch {
+    /* ignore */
+  }
+  return 'professional';
+}
+
 export default function HomePage() {
+  const { locale, setLocale, t } = useLocale();
+  const [profileMode, setProfileModeState] = useState<ProfileMode>(() => readStoredProfile());
   const [data, setData] = useState<LadderData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [view, setView] = useState<ViewMode>('strata');
-  const [emphasis, setEmphasis] = useState<EmphasisMode>('day');
+  const [contentMode, setContentMode] = useState<ContentMode>('skills');
   const [selected, setSelected] = useState<SelectedItem | null>(null);
   const [hoveredSkillId, setHoveredSkillId] = useState<string | null>(null);
   const [hoveredConceptId, setHoveredConceptId] = useState<string | null>(null);
 
-  useEffect(() => {
-    fetchLadder()
-      .then(setData)
-      .catch((e) => setError(e.message));
+  const isProfessional = profileMode === 'professional';
+
+  const setProfileMode = useCallback((mode: ProfileMode) => {
+    setProfileModeState(mode);
+    setSelected(null);
+    try {
+      localStorage.setItem(PROFILE_STORAGE_KEY, mode);
+    } catch {
+      /* ignore */
+    }
   }, []);
+
+  useEffect(() => {
+    if (!isProfessional) return;
+    setData(null);
+    setSelected(null);
+    fetchLadder()
+      .then((raw) => setData(localizeLadderData(raw, locale)))
+      .catch((e) => setError(e.message));
+  }, [locale, isProfessional]);
 
   const highlightedSkillIds = useMemo(() => {
     const ids = new Set<string>();
@@ -56,101 +89,112 @@ export default function HomePage() {
     setSelected(item);
   }, []);
 
-  if (error) {
+  if (isProfessional && error) {
     return (
       <div className={styles.page}>
-        <p className={styles.error}>Erreur : {error}</p>
+        <p className={styles.error}>
+          {t('errorPrefix')} {error}
+        </p>
       </div>
     );
   }
 
-  if (!data) {
+  if (isProfessional && !data) {
     return (
       <div className={styles.page}>
-        <p className={styles.loading}>Chargement…</p>
+        <p className={styles.loading}>{t('loading')}</p>
       </div>
     );
   }
 
-  const skillProps = {
-    data,
-    emphasis,
-    highlightedSkillIds,
-    onSelect: handleSelect,
-    onHoverSkill: setHoveredSkillId,
-  };
+  const ladderProps = data
+    ? {
+        data,
+        contentMode,
+        highlightedSkillIds,
+        highlightedConceptIds,
+        onSelect: handleSelect,
+        onHoverSkill: setHoveredSkillId,
+        onHoverConcept: setHoveredConceptId,
+      }
+    : null;
 
   return (
-    <div className={`${styles.page} ${emphasis === 'night' ? styles.nightEmphasis : ''}`}>
+    <div className={styles.page}>
       <header className={styles.header}>
         <div>
-          <h1 className={styles.title}>Knowledge Ladder</h1>
+          <h1 className={styles.title}>{t('siteTitle')}</h1>
           <p className={styles.subtitle}>
-            William Trahay — Full Stack & Tech Lead · flux besoin → conception → dev → tests → infra → IA.
+            {isProfessional ? t('subtitle') : t('subtitleSoftSkills')}
           </p>
         </div>
         <div className={styles.headerActions}>
-          <div className={styles.viewToggle} role="group" aria-label="Mode d'affichage">
-            <button
-              type="button"
-              className={`${styles.viewBtn} ${view === 'strata' ? styles.viewActive : ''}`}
-              onClick={() => setView('strata')}
-              aria-pressed={view === 'strata'}
-            >
-              Strates
-            </button>
-            <button
-              type="button"
-              className={`${styles.viewBtn} ${view === 'grid' ? styles.viewActive : ''}`}
-              onClick={() => setView('grid')}
-              aria-pressed={view === 'grid'}
-            >
-              Grille
-            </button>
-          </div>
-          <DayNightToggle mode={emphasis} onChange={setEmphasis} />
-          <Link to="/admin" className={styles.adminLink}>
-            Admin
-          </Link>
+          <ProfileModeToggle
+            mode={profileMode}
+            onChange={setProfileMode}
+            professionalLabel={t('profileProfessional')}
+            softSkillsLabel={t('profileSoftSkills')}
+            ariaLabel={t('profileToggleLabel')}
+          />
+          {isProfessional && (
+            <>
+              <div className={styles.viewToggle} role="group" aria-label={t('viewToggleLabel')}>
+                <button
+                  type="button"
+                  className={`${styles.viewBtn} ${view === 'strata' ? styles.viewActive : ''}`}
+                  onClick={() => setView('strata')}
+                  aria-pressed={view === 'strata'}
+                >
+                  {t('strata')}
+                </button>
+                <button
+                  type="button"
+                  className={`${styles.viewBtn} ${view === 'grid' ? styles.viewActive : ''}`}
+                  onClick={() => setView('grid')}
+                  aria-pressed={view === 'grid'}
+                >
+                  {t('grid')}
+                </button>
+              </div>
+              <ContentModeToggle
+                mode={contentMode}
+                onChange={setContentMode}
+                skillsLabel={t('skills')}
+                conceptsLabel={t('concepts')}
+                ariaLabel={t('contentToggleLabel')}
+              />
+            </>
+          )}
+          <LanguageToggle
+            locale={locale}
+            onChange={setLocale}
+            labelFr={t('langFr')}
+            labelEn={t('langEn')}
+            ariaLabel={t('langToggle')}
+          />
         </div>
       </header>
 
       <main className={styles.main}>
-        {view === 'strata' ? (
-          <>
-            <StrataLadder {...skillProps} />
-            <ConceptStratum
-              concepts={data.concepts}
-              emphasis={emphasis}
-              highlightedConceptIds={highlightedConceptIds}
-              onSelect={handleSelect}
-              onHoverConcept={setHoveredConceptId}
-            />
-          </>
+        {isProfessional && ladderProps ? (
+          view === 'strata' ? (
+            <StrataLadder {...ladderProps} />
+          ) : (
+            <SkillGrid {...ladderProps} />
+          )
         ) : (
-          <div className={styles.gridLayout}>
-            <section className={styles.skillsSection}>
-              <SkillGrid {...skillProps} />
-            </section>
-            <section className={styles.conceptsSection}>
-              <ConceptStratum
-                concepts={data.concepts}
-                emphasis={emphasis}
-                highlightedConceptIds={highlightedConceptIds}
-                onSelect={handleSelect}
-                onHoverConcept={setHoveredConceptId}
-              />
-            </section>
-          </div>
+          <SoftSkillsView />
         )}
       </main>
 
-      <DetailPanel
-        selected={selected}
-        data={data}
-        onSelect={handleSelect}
-        onClose={() => setSelected(null)}
-      />
+      {isProfessional && data && (
+        <DetailPanel
+          selected={selected}
+          data={data}
+          onSelect={handleSelect}
+          onClose={() => setSelected(null)}
+        />
+      )}
     </div>
   );
 }

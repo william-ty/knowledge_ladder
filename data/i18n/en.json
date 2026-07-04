@@ -1,0 +1,831 @@
+{
+  "phases": {
+    "need": "Analysis (specification & scoping)",
+    "design": "Design (architecture, modelling & UX/UI wireframes and mockups)",
+    "development": "Implementation (programming)",
+    "ai": "AI (integration & workflows)",
+    "quality": "Validation (testing & quality)",
+    "infra": "Delivery (infra & deployment)"
+  },
+  "layers": {
+    "product": "Product / Business",
+    "frontend": "Web frontend",
+    "mobile": "Mobile",
+    "backend": "Backend / API",
+    "data": "Data",
+    "infra": "Infra / DevOps",
+    "ai-ml": "AI / ML",
+    "tools": "Tools & IDE"
+  },
+  "categories": {
+    "async": "async",
+    "architecture": "architecture",
+    "data": "data",
+    "resilience": "resilience",
+    "observability": "observability",
+    "security": "security",
+    "general": "general",
+    "frontend": "frontend",
+    "quality": "quality",
+    "ai": "ai",
+    "realtime": "realtime",
+    "tooling": "tooling"
+  },
+  "skills": {
+    "cahier-des-charges": {
+      "title": "Requirements Specification",
+      "description": "Draft functional specifications and statement-of-work documents to define scope, acceptance criteria, and deliverables."
+    },
+    "agile-scrum": {
+      "title": "Agile / Scrum",
+      "description": "Lead sprints, rapid iterations, and incremental deliveries in close collaboration with clients across freelance and in-house engagements."
+    },
+    "cadrage-fonctionnel": {
+      "title": "Functional Scoping",
+      "description": "Translate business needs into an actionable product scope, from strategic intent to technical roadmap."
+    },
+    "architecture-metier": {
+      "title": "Business Architecture",
+      "description": "Model stakeholders, processes, business rules, and workflows to align product strategy with implementation."
+    },
+    "nestjs": {
+      "title": "NestJS",
+      "description": "Build modular production-grade APIs, including large business-domain backends with REST and OpenAPI/Swagger."
+    },
+    "postgis-geospatial": {
+      "title": "PostGIS & Geospatial",
+      "description": "Deliver multi-entity search with geospatial filters, saved searches, and alerting workflows."
+    },
+    "redis-cache": {
+      "title": "Redis (Caching & Performance)",
+      "description": "Implement write-invalidated caching, optimize read performance, and support mobile real-time use cases."
+    },
+    "socketio-realtime": {
+      "title": "Socket.IO Real-Time",
+      "description": "Build in-app messaging and notification systems, coupled with an Event Bus for clean decoupling."
+    },
+    "stripe-payments": {
+      "title": "Stripe & Payments",
+      "description": "Implement premium subscriptions, webhooks, and SaaS credit systems across web and mobile products."
+    },
+    "i18n-i18next": {
+      "title": "i18n (i18next)",
+      "description": "Deliver bilingual interfaces and shared core packages for multilingual product experiences."
+    },
+    "rgpd-conformite": {
+      "title": "GDPR Compliance",
+      "description": "Support transactional email workflows, data handling practices, and SaaS product compliance requirements."
+    },
+    "pipeline-ia-qwote": {
+      "title": "Qwote AI Pipeline",
+      "description": "Design a multi-call OpenAI pipeline to estimate and automatically generate structured IT proposals with validation, phase extraction, retries, timeouts, and token tracking."
+    },
+    "agent-ia-conversationnel": {
+      "title": "Qwote Conversational Agents",
+      "description": "Build conversational agents to collect and refine project specifications through document analysis, context validation, persistent conversation state, and quote refinement."
+    },
+    "docker": {
+      "title": "Docker",
+      "description": "Containerize applications and orchestrate local environments with images, Compose, and reproducible deployment workflows."
+    },
+    "aws-ec2-rds-s3": {
+      "title": "AWS (EC2, RDS, S3)",
+      "description": "Operate production infrastructure on AWS, covering compute, managed databases, and optimized media storage."
+    },
+    "coolify-selfhosted": {
+      "title": "Coolify (Self-Hosted)",
+      "description": "Deploy applications on self-hosted infrastructure using Coolify for streamlined operations and delivery."
+    },
+    "github-actions": {
+      "title": "GitHub Actions",
+      "description": "Build CI/CD pipelines that automate builds, tests, and deployments on every push."
+    },
+    "gitlab-cicd": {
+      "title": "GitLab CI/CD",
+      "description": "Create continuous integration and deployment pipelines, including Nginx and PM2 delivery workflows."
+    },
+    "lead-technique": {
+      "title": "Technical Leadership",
+      "description": "Provide technical direction, stack selection, code reviews, and team coordination across multiple projects."
+    },
+    "typescript": {
+      "title": "TypeScript",
+      "description": "Use static typing across the stack to strengthen contracts, enable safer refactoring, and improve developer experience."
+    },
+    "vite": {
+      "title": "Vite",
+      "description": "Leverage a high-performance development bundler for React applications, fast HMR, and production builds."
+    },
+    "zod": {
+      "title": "Zod",
+      "description": "Define TypeScript-first validation schemas for API boundaries, forms, and runtime-safe type inference."
+    },
+    "tanstack-query": {
+      "title": "TanStack Query",
+      "description": "Manage server state, caching, invalidation, and optimistic updates for responsive frontend applications."
+    },
+    "redux": {
+      "title": "Redux",
+      "description": "Manage predictable global state in complex mobile applications with unidirectional data flow and DevTools support."
+    },
+    "zustand": {
+      "title": "Zustand",
+      "description": "Implement lightweight global state without boilerplate through simple, high-performance stores."
+    },
+    "vitest": {
+      "title": "Vitest",
+      "description": "Write fast Vite-native unit tests for components, utilities, and frontend pipelines."
+    },
+    "playwright": {
+      "title": "Playwright E2E",
+      "description": "Automate end-to-end browser tests for critical user journeys and regression coverage."
+    },
+    "sonarqube": {
+      "title": "SonarQube",
+      "description": "Use CI-based code quality analysis to monitor technical debt, maintainability, and security hotspots."
+    },
+    "sequelize": {
+      "title": "Sequelize",
+      "description": "Use the Node.js ORM with PostgreSQL for relational modeling, migrations, and data access."
+    },
+    "sql-server": {
+      "title": "SQL Server",
+      "description": "Work with enterprise relational databases, optimized queries, and ViewModel-driven application architectures."
+    },
+    "openai-api": {
+      "title": "OpenAI API",
+      "description": "Integrate OpenAI APIs for content generation, agents, evaluation, prototyping, and production AI workflows."
+    },
+    "specs-techniques": {
+      "title": "Backend Technical Specifications",
+      "description": "Write API specifications, technical constraints, and architecture decisions before implementation begins."
+    },
+    "user-stories": {
+      "title": "User Stories",
+      "description": "Break business requirements into testable user stories with acceptance criteria for Agile backlogs."
+    },
+    "data-modeling": {
+      "title": "Data Modeling",
+      "description": "Design relational schemas with normalization, indexing, constraints, and strong business alignment."
+    },
+    "azure-devops": {
+      "title": "Azure DevOps",
+      "description": "Manage tickets, pipelines, and release tracking within structured enterprise delivery workflows."
+    },
+    "vps-deploy": {
+      "title": "VPS Deployment",
+      "description": "Deploy to dedicated servers with reverse proxies, persistent volumes, and production-grade setup."
+    },
+    "material-ui": {
+      "title": "Material UI",
+      "description": "Build enterprise React interfaces quickly with a mature component library and admin-focused patterns."
+    },
+    "vanilla-js-css": {
+      "title": "Vanilla JavaScript",
+      "description": "Use native JavaScript for DOM manipulation, events, and ES modules without framework dependencies."
+    },
+    "bluetooth-mobile": {
+      "title": "Bluetooth (Mobile)",
+      "description": "Integrate BLE into React Native MVPs for device pairing and hardware communication."
+    },
+    "webhooks": {
+      "title": "Webhooks",
+      "description": "Implement event-driven HTTP callbacks for Stripe integrations, asynchronous notifications, and idempotent processing."
+    },
+    "cloudron-coolify": {
+      "title": "Cloudron",
+      "description": "Host self-managed applications on VPS infrastructure with simplified deployment and operations."
+    },
+    "clickup": {
+      "title": "ClickUp",
+      "description": "Coordinate Agile project delivery through sprints, task tracking, and client collaboration."
+    },
+    "whimsical": {
+      "title": "Whimsical",
+      "description": "Create fast wireframes and diagrams to structure requirements before high-fidelity design in Figma."
+    },
+    "php": {
+      "title": "PHP",
+      "description": "Develop backend systems with PHP across Symfony, WordPress, Drupal, and custom APIs."
+    },
+    "java": {
+      "title": "Java",
+      "description": "Work with object-oriented design and distributed services within enterprise Java ecosystems."
+    },
+    "jax-rs": {
+      "title": "JAX-RS",
+      "description": "Build Java REST APIs using resource-oriented design, annotations, and standard HTTP services."
+    },
+    "spring": {
+      "title": "Spring",
+      "description": "Work with the Java framework ecosystem, including dependency injection, MVC, and Spring Boot fundamentals."
+    },
+    "laravel": {
+      "title": "Laravel",
+      "description": "Use the PHP MVC framework and its ecosystem, including Eloquent and routing conventions."
+    },
+    "javascript": {
+      "title": "JavaScript",
+      "description": "Use the core web language for DOM work, asynchronous flows, ES modules, and full-stack Node.js development."
+    },
+    "jquery": {
+      "title": "jQuery",
+      "description": "Maintain and extend legacy interfaces with DOM manipulation and AJAX patterns."
+    },
+    "sass": {
+      "title": "Sass / SCSS",
+      "description": "Author scalable CSS with variables, nesting, and mixins for custom themes and frontend systems."
+    },
+    "postcss": {
+      "title": "PostCSS",
+      "description": "Apply modern CSS transformations such as Autoprefixer within frontend build pipelines."
+    },
+    "normalize-css": {
+      "title": "Normalize.css",
+      "description": "Establish consistent cross-browser styling baselines before implementing a design system."
+    },
+    "ajax": {
+      "title": "AJAX",
+      "description": "Handle asynchronous browser requests using XMLHttpRequest, fetch, and legacy integration patterns."
+    },
+    "api-platform": {
+      "title": "API Platform",
+      "description": "Generate REST and GraphQL APIs from Symfony and Doctrine entities with a convention-driven approach."
+    },
+    "mapbox": {
+      "title": "Mapbox",
+      "description": "Build interactive mapping experiences with tiles, geolocation, and location-based visualization."
+    },
+    "drupal": {
+      "title": "Drupal 9+",
+      "description": "Deliver enterprise CMS solutions with custom catalogs, PHP modules, and handcrafted Sass theming."
+    },
+    "mariadb": {
+      "title": "MariaDB",
+      "description": "Work with the MySQL-compatible relational database across hosting environments and open-source applications."
+    },
+    "postgresql": {
+      "title": "PostgreSQL",
+      "description": "Use advanced relational database capabilities in production, including PostGIS and Prisma-backed applications."
+    },
+    "webpack": {
+      "title": "Webpack",
+      "description": "Work with module bundling, asset pipelines, and code splitting in frontend build systems."
+    },
+    "transcrypt": {
+      "title": "Transcrypt",
+      "description": "Explore Python-to-JavaScript transpilation for modern tooling and experimentation."
+    },
+    "postman": {
+      "title": "Postman",
+      "description": "Explore, debug, and compose API requests manually through a dedicated GUI client."
+    },
+    "integration-continue": {
+      "title": "Continuous Integration",
+      "description": "Automate builds and tests on every commit using GitLab CI, GitHub Actions, and related tooling."
+    },
+    "git": {
+      "title": "Git",
+      "description": "Use distributed version control with branching, merging, and everyday collaborative workflows."
+    },
+    "github": {
+      "title": "GitHub",
+      "description": "Manage Git hosting, pull requests, CI workflows, and open-source collaboration."
+    },
+    "apache": {
+      "title": "Apache HTTP Server",
+      "description": "Configure the classic web server stack with virtual hosts, modules, and LAMP deployment patterns."
+    },
+    "vscode": {
+      "title": "VS Code",
+      "description": "Use a daily-driver IDE with extensions, debugging tools, and multi-stack productivity."
+    },
+    "visual-studio": {
+      "title": "Visual Studio",
+      "description": "Use the .NET IDE for debugging, profiling, and Azure-oriented enterprise development."
+    },
+    "dbeaver": {
+      "title": "DBeaver",
+      "description": "Work with a universal SQL client for PostgreSQL, MySQL, and schema exploration."
+    },
+    "heidisql": {
+      "title": "HeidiSQL",
+      "description": "Administer MySQL and MariaDB efficiently from a lightweight Windows-based client."
+    },
+    "toad": {
+      "title": "Toad",
+      "description": "Use an enterprise SQL client for querying, scripting, and database administration."
+    },
+    "laragon": {
+      "title": "Laragon",
+      "description": "Set up a fast Windows local development stack for PHP, MySQL, Apache, and Nginx."
+    },
+    "csharp-lang": {
+      "title": "C#",
+      "description": "Develop with the .NET language across WinForms, ASP.NET, Azure, and domain-specific business applications."
+    },
+    "nginx": {
+      "title": "Nginx",
+      "description": "Configure reverse proxying, static serving, and load balancing for production environments."
+    },
+    "pm2": {
+      "title": "PM2",
+      "description": "Manage Node.js processes in production with clustering, automatic restarts, and centralized logs."
+    },
+    "linux": {
+      "title": "Linux",
+      "description": "Administer servers with permissions, systemd, and VPS deployment practices."
+    },
+    "prisma": {
+      "title": "Prisma",
+      "description": "Use the TypeScript ORM for schema design, migrations, and strongly typed database access."
+    },
+    "nodejs": {
+      "title": "Node.js",
+      "description": "Build server-side JavaScript applications with native HTTP, streams, and the npm ecosystem."
+    },
+    "express": {
+      "title": "Express.js",
+      "description": "Build HTTP services with a minimal middleware and routing framework for Node.js."
+    },
+    "react": {
+      "title": "React",
+      "description": "Build UI systems with hooks, component composition, and a broad web and mobile ecosystem."
+    },
+    "nextjs": {
+      "title": "Next.js",
+      "description": "Develop full-stack React applications with SSR, routing, and production-ready architecture."
+    },
+    "react-native": {
+      "title": "React Native",
+      "description": "Deliver native mobile applications with React, including Bluetooth and WebRTC integrations."
+    },
+    "expo": {
+      "title": "Expo",
+      "description": "Use the React Native toolchain for builds, OTA updates, and simplified native module integration."
+    },
+    "symfony": {
+      "title": "Symfony",
+      "description": "Build enterprise-grade PHP applications and REST APIs with Doctrine and modular architecture."
+    },
+    "tailwind": {
+      "title": "Tailwind CSS",
+      "description": "Build utility-first frontend systems with responsive design tokens and efficient Vite/React integration."
+    },
+    "shadcn-ui": {
+      "title": "shadcn/ui",
+      "description": "Assemble accessible React components using Radix and Tailwind with full customization control."
+    },
+    "gsap": {
+      "title": "GSAP",
+      "description": "Create high-quality web animations, scroll-driven interactions, and timeline-based motion design."
+    },
+    "threejs": {
+      "title": "Three.js",
+      "description": "Build immersive 3D WebGL scenes and creative frontend experiences."
+    },
+    "azure": {
+      "title": "Azure",
+      "description": "Work with Microsoft cloud services for hosting, DevOps, and CI/CD workflows."
+    },
+    "wordpress": {
+      "title": "WordPress",
+      "description": "Deliver editorial websites with custom themes and PHP-based integrations."
+    },
+    "strapi": {
+      "title": "Strapi",
+      "description": "Use the Node.js headless CMS to expose content APIs and client back-office experiences."
+    },
+    "payload": {
+      "title": "Payload CMS",
+      "description": "Build TypeScript-based headless CMS solutions with a React admin panel and typed collections."
+    },
+    "figma": {
+      "title": "Figma",
+      "description": "Produce collaborative UI designs, high-fidelity mockups, component systems, and developer handoff assets."
+    },
+    "maquettage-ux": {
+      "title": "UX Wireframing",
+      "description": "Design wireframes, user journeys, and low-fidelity iterations before implementation."
+    },
+    "illustrator": {
+      "title": "Adobe Illustrator",
+      "description": "Create vector assets, iconography, and export-ready visuals for digital products."
+    },
+    "openapi": {
+      "title": "OpenAPI",
+      "description": "Define API contracts with schemas, endpoints, and shared frontend/backend typing."
+    },
+    "swagger": {
+      "title": "Swagger",
+      "description": "Use the OpenAPI tooling ecosystem for interactive documentation, Swagger UI, and code generation."
+    },
+    "turborepo": {
+      "title": "Turborepo",
+      "description": "Orchestrate monorepo builds with remote caching and package-level pipelines."
+    },
+    "nx": {
+      "title": "Nx",
+      "description": "Use a monorepo toolkit with dependency graphs, generators, and intelligent caching."
+    },
+    "npm": {
+      "title": "npm",
+      "description": "Use the Node package registry and CLI for scripts, semver, and package publishing."
+    },
+    "yarn": {
+      "title": "Yarn",
+      "description": "Manage packages with deterministic resolution and monorepo workspace support."
+    },
+    "pnpm": {
+      "title": "pnpm",
+      "description": "Manage packages with a content-addressable store, workspaces, and strong disk efficiency."
+    },
+    "tamagui": {
+      "title": "Tamagui",
+      "description": "Build cross-platform React Native and web UIs with optimized components and shared design tokens."
+    },
+    "emotion": {
+      "title": "Emotion",
+      "description": "Use CSS-in-JS for styled components, the css prop, and dynamic React theming."
+    },
+    "styled-components": {
+      "title": "Styled Components",
+      "description": "Build component-scoped CSS-in-JS systems with dynamic props and theming."
+    },
+    "dotnet-core": {
+      "title": ".NET Core",
+      "description": "Use the modern cross-platform .NET stack with ASP.NET Core, async/await, dependency injection, and REST APIs."
+    },
+    "dotnet-framework": {
+      "title": ".NET Framework",
+      "description": "Maintain and extend legacy Windows stacks with ASP.NET MVC, Razor, jQuery, and enterprise application patterns."
+    },
+    "entity-framework": {
+      "title": "Entity Framework",
+      "description": "Use the .NET ORM with DbContext, migrations, Fluent API, LINQ, and code-first workflows."
+    },
+    "newman": {
+      "title": "Newman",
+      "description": "Run Postman collections from the CLI in CI pipelines with automated reporting."
+    },
+    "supabase": {
+      "title": "Supabase",
+      "description": "Use managed PostgreSQL with auth, RLS, storage, and Edge Functions for modern backend delivery."
+    },
+    "grafana": {
+      "title": "Grafana",
+      "description": "Build dashboards and monitoring workflows for infrastructure metrics, alerts, and application observability."
+    },
+    "ollama": {
+      "title": "Ollama",
+      "description": "Run local LLM inference and integrate quantized models such as Qwen and Gemma on GPU infrastructure."
+    },
+    "pytorch": {
+      "title": "PyTorch",
+      "description": "Use the deep learning framework for model training, inference, and GPU-based experimentation."
+    },
+    "huggingface": {
+      "title": "Hugging Face",
+      "description": "Work with open-source models and transformer pipelines for NLP, vision, Stable Diffusion, Gemma, and Qwen."
+    },
+    "inference-locale-ia": {
+      "title": "Local AI Inference",
+      "description": "Deploy, integrate, and run quantized models such as Qwen, Gemma, and Stable Diffusion locally with Ollama, PyTorch, and Hugging Face on RTX 3090 GPU hardware."
+    },
+    "rag-prototyping": {
+      "title": "RAG",
+      "description": "Prototype Retrieval-Augmented Generation in TypeScript with ingestion, embeddings, semantic search, and context-aware response generation."
+    },
+    "mcp-prototyping": {
+      "title": "MCP",
+      "description": "Prototype the Model Context Protocol in TypeScript to expose business tools consumable by AI assistants."
+    },
+    "openrouter": {
+      "title": "OpenRouter",
+      "description": "Use a multi-provider LLM gateway for experimentation, routing, and rapid prototyping."
+    },
+    "replicate": {
+      "title": "Replicate",
+      "description": "Leverage cloud ML model APIs for image and text inference, technology watch, and fast prototyping."
+    },
+    "cursor": {
+      "title": "Cursor",
+      "description": "Use the AI-first IDE for agent workflows, context-aware editing, and accelerated daily prototyping."
+    },
+    "ai-dev-assistants": {
+      "title": "AI Development Assistants",
+      "description": "Use AI coding tools such as Claude Code, Cline, RooCode, Bolt, Antigravity, and Windsurf for prototyping, experimentation, and assisted development."
+    },
+    "jwt": {
+      "title": "JWT",
+      "description": "Implement stateless signed tokens with claims, expiration handling, and REST API integration."
+    },
+    "webrtc": {
+      "title": "WebRTC",
+      "description": "Build peer-to-peer real-time communication for audio, video, and data channels in mobile applications."
+    },
+    "architecture-applicative": {
+      "title": "Application Architecture",
+      "description": "Structure systems into applications, frontends, backends, APIs, and integrations with clear inter-service flows."
+    },
+    "architecture-logicielle": {
+      "title": "Software Architecture",
+      "description": "Organize internal code structure through modules, patterns, dependency management, and modular monolith design."
+    },
+    "architecture-technique": {
+      "title": "Technical Architecture",
+      "description": "Design infrastructure, cloud, CI/CD, observability, and scalability foundations for production systems."
+    },
+    "html": {
+      "title": "HTML",
+      "description": "Build semantic, accessible, and well-structured foundations for web interfaces."
+    },
+    "css": {
+      "title": "CSS",
+      "description": "Create layouts, responsive interfaces, and native animations as the foundation for Tailwind and Sass systems."
+    },
+    "python": {
+      "title": "Python",
+      "description": "Develop scripts and desktop-facing API integrations, including RFID terminals and Symfony-to-Python interoperability."
+    },
+    "deno": {
+      "title": "Deno",
+      "description": "Use the TypeScript runtime for serverless backends and Supabase Edge Functions."
+    },
+    "doctrine": {
+      "title": "Doctrine ORM",
+      "description": "Use the Symfony ORM for entities, migrations, DQL, and PostgreSQL-backed APIs."
+    },
+    "aspnet": {
+      "title": "ASP.NET",
+      "description": "Build web applications with MVC and Core, using controllers, Razor, ViewModels, and structured delivery pipelines."
+    },
+    "winforms": {
+      "title": "WinForms",
+      "description": "Develop C# desktop applications for business workflows such as inventory and operations management."
+    },
+    "qt-designer": {
+      "title": "Qt Designer",
+      "description": "Build Python desktop interfaces for local tools, including RFID terminal workflows and club management software."
+    },
+    "react-email": {
+      "title": "React Email",
+      "description": "Build reusable React-based email templates for digests, notifications, and transactional flows."
+    },
+    "brevo": {
+      "title": "Brevo",
+      "description": "Manage transactional email delivery through SMTP and API integrations, including deliverability considerations."
+    },
+    "chrome-extension": {
+      "title": "Chrome Extensions (MV3)",
+      "description": "Develop Manifest V3 browser extensions with shortcode injection, content scripts, and configurable popups."
+    },
+    "pdf-export": {
+      "title": "PDF Export",
+      "description": "Generate client-ready PDF proposals with layout control, sharing workflows, and versioning support."
+    },
+    "slack": {
+      "title": "Slack",
+      "description": "Coordinate teams and client communication while supporting project notifications and collaboration workflows."
+    },
+    "zsh": {
+      "title": "Zsh",
+      "description": "Improve terminal productivity with shell scripting, aliases, and local DevOps workflows."
+    },
+    "rfid-integration": {
+      "title": "RFID Integration",
+      "description": "Integrate RFID cards, terminals, and Python-to-Symfony APIs for access control systems."
+    },
+    "geo-search": {
+      "title": "Geolocated Search",
+      "description": "Implement proximity search, geospatial filters, and map-based discovery with PostGIS and Mapbox."
+    },
+    "saas-produit": {
+      "title": "SaaS Product",
+      "description": "Design subscription, credit, and freemium business models for SaaS platforms."
+    },
+    "documentation-fonctionnelle": {
+      "title": "Functional Documentation",
+      "description": "Produce specifications, user stories, and acceptance criteria as delivery-ready Agile documentation."
+    },
+    "relation-client": {
+      "title": "Client Relationship Management",
+      "description": "Manage prototyping, iterations, and ongoing product maintenance in direct client-facing engagements."
+    },
+    "audit-refactoring": {
+      "title": "Code Audit & Refactoring",
+      "description": "Stabilize legacy codebases through technical debt analysis, recovery planning, and targeted refactoring."
+    },
+    "cms-headless": {
+      "title": "Headless CMS",
+      "description": "Deliver decoupled content platforms with Strapi or Payload APIs consumed by Next.js frontends."
+    }
+  },
+  "concepts": {
+    "event-bus": {
+      "title": "Event Bus",
+      "description": "Decouple messaging, notifications, and real-time WebSocket flows through a centralized application pattern.",
+      "category": "architecture"
+    },
+    "monolithe-modulaire": {
+      "title": "Modular Monolith",
+      "description": "Structure a NestJS backend into business modules without introducing premature microservices.",
+      "category": "architecture"
+    },
+    "hexagonal": {
+      "title": "Hexagonal Architecture",
+      "description": "Isolate the business domain from adapters through ports, modules, and explicit dependencies.",
+      "category": "architecture"
+    },
+    "validation-schema": {
+      "title": "Validation",
+      "description": "Validate data at system boundaries through schemas, parsing, API contracts, and runtime-safe typing.",
+      "category": "data"
+    },
+    "backpressure": {
+      "title": "Backpressure",
+      "description": "Regulate producer-consumer throughput in systems such as Node.js streams and Redis-backed queues.",
+      "category": "asynchronous"
+    },
+    "idempotence": {
+      "title": "Idempotency",
+      "description": "Design Stripe webhooks and CI jobs to be safely replayable without unintended side effects.",
+      "category": "resilience"
+    },
+    "agent-conversationnel": {
+      "title": "Conversational Agent",
+      "description": "Collect and refine requirements through structured prompts, multi-turn interactions, and document analysis.",
+      "category": "AI"
+    },
+    "auth": {
+      "title": "Authentication",
+      "description": "Identify and authorize users through sessions, tokens, guards, RBAC, and secure API access control.",
+      "category": "security"
+    },
+    "react-provider": {
+      "title": "Provider (React Context)",
+      "description": "Inject dependencies and shared state into the component tree without prop drilling.",
+      "category": "frontend"
+    },
+    "cancellation-token": {
+      "title": "Cancellation Token",
+      "description": "Cancel asynchronous work cooperatively in long-running APIs, EF operations, and responsive user experiences.",
+      "category": "asynchronous"
+    },
+    "configure-await": {
+      "title": "ConfigureAwait(false)",
+      "description": "Avoid library-level deadlocks by not capturing the UI context except at the application layer.",
+      "category": "asynchronous"
+    },
+    "deadlock-async": {
+      "title": "Async/Await Deadlock",
+      "description": "Understand common pitfalls around Task.WhenAll, .Result, and execution context in asynchronous programming.",
+      "category": "asynchronous"
+    },
+    "ioc-di": {
+      "title": "IoC & Dependency Injection",
+      "description": "Invert dependency creation to improve service composition, testability, and architectural clarity.",
+      "category": "architecture"
+    },
+    "lazy-loading": {
+      "title": "Lazy Loading",
+      "description": "Load resources or dependencies on demand to optimize startup performance and fetching strategies.",
+      "category": "architecture"
+    },
+    "schema-chemin-donnees": {
+      "title": "Data Flow Path",
+      "description": "Model the end-to-end CEGI pipeline from database access through services, DTOs, controllers, and Razor views.",
+      "category": "architecture"
+    },
+    "repository-pattern": {
+      "title": "Repository Pattern",
+      "description": "Separate data access from business logic through a shared, interchangeable interface layer.",
+      "category": "architecture"
+    },
+    "unit-of-work": {
+      "title": "Unit of Work",
+      "description": "Group multiple Entity Framework changes into a single coherent transaction before SaveChanges.",
+      "category": "data"
+    },
+    "cross-cutting-concerns": {
+      "title": "Cross-Cutting Concerns",
+      "description": "Handle logging, authentication, validation, and caching consistently across modules without duplication.",
+      "category": "architecture"
+    },
+    "action-filters": {
+      "title": "MVC Action Filters",
+      "description": "Run logic before or after MVC actions for concerns such as authentication, validation, and custom filters.",
+      "category": "architecture"
+    },
+    "separation-of-concerns": {
+      "title": "Separation of Concerns",
+      "description": "Split responsibilities across DbContext, services, and controllers so each layer stays focused.",
+      "category": "architecture"
+    },
+    "pub-sub": {
+      "title": "Pub / Sub",
+      "description": "Publish and subscribe to events through EventEmitter, observables, or an application bus for module decoupling.",
+      "category": "architecture"
+    },
+    "semaphore": {
+      "title": "Semaphore",
+      "description": "Limit concurrent access to shared resources through controlled acquire and release semantics.",
+      "category": "asynchronous"
+    },
+    "race-condition": {
+      "title": "Race Condition",
+      "description": "Recognize and prevent intermittent bugs caused by concurrent access to the same shared resource.",
+      "category": "asynchronous"
+    },
+    "producer-consumer": {
+      "title": "Producer / Consumer",
+      "description": "Use queue-based thread coordination patterns to decouple workloads and manage backpressure.",
+      "category": "asynchronous"
+    },
+    "concurrency-column": {
+      "title": "Concurrency Column",
+      "description": "Use optimistic concurrency with timestamps or version columns to reject conflicting writes.",
+      "category": "data"
+    },
+    "react-hooks": {
+      "title": "React Hooks",
+      "description": "Use hooks such as useState, useEffect, useMemo, and useCallback to manage state and effects in functional components.",
+      "category": "frontend"
+    },
+    "react-context": {
+      "title": "React Context",
+      "description": "Share state deeply in the component tree without prop drilling through createContext and useContext.",
+      "category": "frontend"
+    },
+    "unit-testing": {
+      "title": "Unit Testing",
+      "description": "Isolate code units with mocks and the AAA pattern using tools such as Vitest, xUnit, and Jest.",
+      "category": "quality"
+    },
+    "api-testing": {
+      "title": "API Testing",
+      "description": "Validate contracts, HTTP assertions, and integration scenarios through manual and CI-based testing.",
+      "category": "quality"
+    },
+    "design-system": {
+      "title": "Design System",
+      "description": "Build reusable tokens, components, and documentation to ensure consistency across web and mobile products.",
+      "category": "frontend"
+    },
+    "monorepo": {
+      "title": "Monorepo",
+      "description": "Manage multiple packages and applications in a single repository with workspaces and shared internal dependencies.",
+      "category": "architecture"
+    },
+    "rag": {
+      "title": "RAG (Retrieval-Augmented Generation)",
+      "description": "Enhance an LLM with indexed documents through ingestion, chunking, embeddings, and semantic retrieval.",
+      "category": "AI"
+    },
+    "mcp": {
+      "title": "MCP (Model Context Protocol)",
+      "description": "Use the standard for connecting tools and data to AI assistants through typed MCP servers and business capabilities.",
+      "category": "AI"
+    },
+    "headless-cms": {
+      "title": "Headless CMS",
+      "description": "Separate content management from presentation through REST or GraphQL APIs consumed by frontend applications.",
+      "category": "architecture"
+    },
+    "cms": {
+      "title": "CMS",
+      "description": "Manage editorial content through platforms such as WordPress, Drupal, and both headless and monolithic solutions.",
+      "category": "architecture"
+    },
+    "email-transactionnel": {
+      "title": "Transactional Email",
+      "description": "Handle notifications, digests, and compliance-sensitive email flows with templates and deliverability controls.",
+      "category": "general"
+    },
+    "desktop-development": {
+      "title": "Desktop Development",
+      "description": "Build native desktop applications with technologies such as C# WinForms and Python Qt interfaces.",
+      "category": "general"
+    },
+    "temps-reel": {
+      "title": "Real-Time",
+      "description": "Support messaging, notifications, and synchronization with WebSocket, WebRTC, and Redis-backed caching.",
+      "category": "real-time"
+    },
+    "geolocalisation": {
+      "title": "Geolocation",
+      "description": "Implement proximity search, geospatial filters, and mapping capabilities with PostGIS and Mapbox.",
+      "category": "data"
+    },
+    "paiements-en-ligne": {
+      "title": "Online Payments",
+      "description": "Handle subscriptions, webhooks, and idempotent payment flows for SaaS premium experiences.",
+      "category": "general"
+    },
+    "api-rest": {
+      "title": "REST API",
+      "description": "Design HTTP resources, contracts, and documentation across frameworks such as NestJS, Express, Symfony, and OpenAPI.",
+      "category": "architecture"
+    }
+  }
+}

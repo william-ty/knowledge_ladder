@@ -41,6 +41,11 @@ export type SelectedItem =
   | { type: 'skill'; item: Skill }
   | { type: 'concept'; item: Concept };
 
+export type ContentMode = 'skills' | 'concepts';
+
+export type ProfileMode = 'professional' | 'softSkills';
+
+/** @deprecated Use ContentMode */
 export type EmphasisMode = 'day' | 'night';
 
 export const CONCEPT_CATEGORIES = [
